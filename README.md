@@ -2,6 +2,8 @@
 
 A Stormlight Archive-themed Magic Survival-style roguelike fan game. One Radiant, ten Orders: swear your oath, survive the swarm, fuse Surges, collect fabrials, and face Odium.
 
-Open `index.html` in a browser to play. See `AGENTS.md` for the design/performance handoff (written for AI collaborators like Claude Code).
+**Play:** https://foresthagg.github.io/stormlight-survival/
+
+See `AGENTS.md` for the design/performance handoff (written for AI collaborators like Claude Code).
 
 Unofficial fan game, not affiliated with Brandon Sanderson or Dragonsteel.

@@ -13354,6 +13354,39 @@ Error generating stack: ` + x.message + `
       fullSet: "RADIANT KNIGHTS: +25% all damage, +10% move speed",
       twoMods: { dmg: 0.1 },
       fullMods: { dmg: 0.25, speed: 0.1 }
+    },
+    {
+      id: "wits",
+      name: "Wit's Gifts",
+      color: "#7fe6d2",
+      icon: "♪",
+      size: 4,
+      twoPiece: "2 gifts: one free reroll on every choice",
+      fullSet: "A STORY WELL TOLD: level-ups show four cards",
+      twoMods: {},
+      fullMods: {}
+    },
+    {
+      id: "oathpact",
+      name: "The Oathpact",
+      color: "#ff9d5c",
+      icon: "✚",
+      size: 4,
+      twoPiece: "2 relics: +25 max HP",
+      fullSet: "THE HERALDS STAND: slain enemies have a 12% chance to burst into burning ash",
+      twoMods: { maxHp: 25 },
+      fullMods: {}
+    },
+    {
+      id: "voidlight",
+      name: "Voidlight Relics",
+      color: "#d49cf0",
+      icon: "✧",
+      size: 4,
+      twoPiece: "2 relics: +10% all damage",
+      fullSet: "STOLEN TIME: every 60 kills, all your skills are ready again at once",
+      twoMods: { dmg: 0.1 },
+      fullMods: {}
     }
   ];
   var RARITY_INFO = {
@@ -13388,7 +13421,19 @@ Error generating stack: ` + x.message + `
     { id: "bridge-four-banner", name: "Bridge Four Banner", family: "orders", rarity: "epic", icon: "⛨", color: "#4da3ff", desc: "+12% damage reduction, +30% adhesion", mods: { dr: 0.12, elemDmg: { adhesion: 0.3 } } },
     { id: "kholin-glyph", name: "Kholin Glyph", family: "orders", rarity: "rare", icon: "➹", color: "#9775fa", desc: "+14% crit chance", mods: { crit: 0.14 } },
     { id: "ardents-robe", name: "Ardent's Robe", family: "orders", rarity: "uncommon", icon: "ϟ", color: "#ff8787", desc: "+30% division & abrasion damage", mods: { elemDmg: { division: 0.3, abrasion: 0.3 } } },
-    { id: "warform-carapace", name: "Warform Carapace", family: "orders", rarity: "common", icon: "✿", color: "#ffa94d", desc: "+10% dodge, +10% move speed", mods: { dodge: 0.1, speed: 0.1 } }
+    { id: "warform-carapace", name: "Warform Carapace", family: "orders", rarity: "common", icon: "✿", color: "#ffa94d", desc: "+10% dodge, +10% move speed", mods: { dodge: 0.1, speed: 0.1 } },
+    { id: "wits-flute", name: "Wit's Flute", family: "wits", rarity: "epic", icon: "♪", color: "#cfd8ff", desc: "Every fifth cast of a skill goes off twice", mods: {} },
+    { id: "captured-spren", name: "Captured Spren", family: "wits", rarity: "uncommon", icon: "❋", color: "#9ff0e0", desc: "Spren help you 60% longer", mods: {} },
+    { id: "ardents-brushpen", name: "Ardent's Brushpen", family: "wits", rarity: "rare", icon: "✎", color: "#c79be0", desc: "Glyphs are 60% stronger", mods: {} },
+    { id: "designs-pattern", name: "Design's Pattern", family: "wits", rarity: "common", icon: "❖", color: "#bfe6ff", desc: "+45% damage to enemies that are almost unhurt", mods: {} },
+    { id: "vedel-mercy", name: "Vedel's Mercy", family: "oathpact", rarity: "epic", icon: "♥", color: "#ffb347", desc: "Cheat death once, coming back with half your health", mods: {} },
+    { id: "kalak-road", name: "Kalak's Long Road", family: "oathpact", rarity: "uncommon", icon: "➹", color: "#a8e6a0", desc: "Keep moving to build up to 30% more damage. Stopping resets it", mods: {} },
+    { id: "talenel-vigil", name: "Talenel's Vigil", family: "oathpact", rarity: "rare", icon: "▣", color: "#d9a05b", desc: "Stand still for a second and skills recharge 40% faster", mods: {} },
+    { id: "chanarach-guard", name: "Chanarach's Guard", family: "oathpact", rarity: "common", icon: "⛨", color: "#cfd8ff", desc: "Blocks one hit completely, every 20 seconds", mods: {} },
+    { id: "gavilar-sphere", name: "Gavilar's Sphere", family: "voidlight", rarity: "rare", icon: "●", color: "#d49cf0", desc: "+15% damage for every one of Odium's bargains you hold", mods: {} },
+    { id: "broam-purse", name: "Purse of Broams", family: "voidlight", rarity: "common", icon: "◆", color: "#ffc93c", desc: "+1% damage for every 30 broams you hold, up to 35%", mods: {} },
+    { id: "raysium-dagger", name: "Raysium Dagger", family: "voidlight", rarity: "epic", icon: "➤", color: "#ffb0a0", desc: "Enemies below 15% health die at once. Not elites or bosses", mods: {} },
+    { id: "dying-lamp", name: "Dying Lamp", family: "voidlight", rarity: "uncommon", icon: "☀", color: "#ffe9a8", desc: "+40% damage while below 40% health", mods: {} }
   ];
   var MAPS = [
     { id: "shattered-plains", name: "Shattered Plains", desc: "Chasms, plateaus and dead chasmfiends. Bridge Four ran here.", currency: "Emerald Broams", currencyIcon: "◆", currencyColor: "#51cf66", bg: "#26201a", bg2: "#332a20", grid: "rgba(81,207,102,0.08)", decor: "#57452e", accent: "#51cf66" },
@@ -13404,6 +13449,203 @@ Error generating stack: ` + x.message + `
   var orderById = (id) => ORDERS.find((o) => o.id === id);
   var artifactById = (id) => ARTIFACTS.find((a) => a.id === id);
   var familyById = (id) => FAMILIES.find((f) => f.id === id);
+
+  // ============================================================
+  // GAME SOURCE src/game/oaths.ts — what came over from Cursewake: Order talents
+  // and ideals, the Tower, leads, glyphs, Odium's bargains, spren
+  // ============================================================
+  // talent: what an Order does differently. gift: what every Order gets once this
+  // one has spoken its Fourth Ideal. mods use the same keys as artifacts.
+  var OATHS = {
+    windrunners: { talent: "Skills recharge 15% faster while you move.", gift: "+2% move speed", mods: { speed: 0.02 } },
+    skybreakers: { talent: "Deals 30% more damage to elites and bosses.", gift: "+2% critical chance", mods: { crit: 0.02 } },
+    dustbringers: { talent: "Slain enemies have a 10% chance to burst into burning ash.", gift: "+3% damage", mods: { dmg: 0.03 } },
+    edgedancers: { talent: "Keep moving to build up to 25% more damage. Stopping resets it.", gift: "+0.1 HP per second", mods: { regen: 0.1 } },
+    truthwatchers: { talent: "One free reroll on every choice.", gift: "+3% XP gained", mods: { xp: 0.03 } },
+    lightweavers: { talent: "An illusion takes a hit for you every 25 seconds.", gift: "+2% dodge", mods: { dodge: 0.02 } },
+    elsecallers: { talent: "Chrysalises turn up 40% more often, and glyphs are 40% stronger.", gift: "Skills recharge 2% faster", mods: { cd: 0.02 } },
+    willshapers: { talent: "Finds spren twice as often, and their help lasts 50% longer.", gift: "+8% pickup radius", mods: { magnet: 0.08 } },
+    stonewards: { talent: "Stand still for a second to deal 30% more damage and take 25% less, until you move.", gift: "+8 max HP", mods: { maxHp: 8 } },
+    bondsmiths: { talent: "Combinations deal 20% more damage, and hearts heal half as much again.", gift: "2% less damage taken", mods: { dr: 0.02 } }
+  };
+  // Bosses to beat in one run for each ideal. Everyone starts with the First Ideal.
+  var IDEALS = [
+    { need: 1, name: "Second Ideal", reward: () => "+5% damage and +10 max HP" },
+    { need: 2, name: "Third Ideal", reward: () => "start every run with a common artifact" },
+    { need: 4, name: "Fourth Ideal", reward: (id) => `every Order gets a gift, ${OATHS[id].gift.replace(/^[A-Z]/, (c) => c.toLowerCase())}` }
+  ];
+  // The Tower: permanent upgrades, paid for with gemhearts. They can be taken back.
+  var TOWER = [
+    { id: "might", name: "Sparring Grounds", icon: "h_might", text: "+3% damage", max: 5, mods: { dmg: 0.03 } },
+    { id: "vital", name: "Warm Hearths", icon: "h_vital", text: "+8 max HP", max: 5, mods: { maxHp: 8 } },
+    { id: "haste", name: "Scribes' Hall", icon: "h_haste", text: "Skills recharge 2% faster", max: 5, mods: { cd: 0.02 } },
+    { id: "swift", name: "Lifts", icon: "h_swift", text: "+2% move speed", max: 5, mods: { speed: 0.02 } },
+    { id: "learn", name: "Library", icon: "h_learn", text: "+4% XP gained", max: 5, mods: { xp: 0.04 } },
+    { id: "purse", name: "Treasury", icon: "h_purse", text: "Start each run with 25 broams", max: 3 },
+    { id: "roll", name: "Truthwatchers' Balcony", icon: "h_roll", text: "+1 free reroll each run", max: 3 },
+    { id: "luck", name: "Gem Archive", icon: "h_luck", text: "Rare and epic artifacts turn up more often", max: 3 }
+  ];
+  var OATH_KEY = "stormlight-survival-oaths";
+  function loadOaths() {
+    const fresh = { gems: 0, best: {}, tower: {}, beaten: false };
+    try {
+      return { ...fresh, ...JSON.parse(window.localStorage.getItem(OATH_KEY) || "{}") };
+    } catch {
+      return fresh;
+    }
+  }
+  var oaths = loadOaths();
+  function saveOaths() {
+    try {
+      window.localStorage.setItem(OATH_KEY, JSON.stringify(oaths));
+    } catch {}
+  }
+  var idealsOf = (id) => IDEALS.filter((i) => (oaths.best[id] ?? 0) >= i.need).length;
+  var towerRank = (id) => oaths.tower[id] ?? 0;
+  var towerPrice = (id) => 30 * (towerRank(id) + 1);
+  var towerSpent = () => TOWER.reduce((n, t) => n + 15 * towerRank(t.id) * (towerRank(t.id) + 1), 0);
+  function buyTower(id) {
+    const t = TOWER.find((x) => x.id === id);
+    if (!t || towerRank(id) >= t.max || oaths.gems < towerPrice(id))
+      return;
+    oaths.gems -= towerPrice(id);
+    oaths.tower[id] = towerRank(id) + 1;
+    saveOaths();
+  }
+  function refundTower() {
+    oaths.gems += towerSpent();
+    oaths.tower = {};
+    saveOaths();
+  }
+  // Once at the end of every run, also when it is abandoned.
+  function payOut(g) {
+    if (g.paid)
+      return;
+    const before = idealsOf(g.order.id);
+    const gems = Math.round(g.clock / 6 + g.kills / 40 + g.slain * 25 + (g.victory ? 100 : 0));
+    const opened = g.victory && !oaths.beaten;
+    oaths.gems += gems;
+    oaths.best[g.order.id] = Math.max(oaths.best[g.order.id] ?? 0, g.slain);
+    if (g.victory)
+      oaths.beaten = true;
+    saveOaths();
+    const after = idealsOf(g.order.id);
+    g.paid = { gems, ideal: after > before ? IDEALS[after - 1] : null, opened };
+  }
+  // The surge that leads a combination adds its own effect to every hit.
+  var LEADS = {
+    adhesion: "Its hits can stick enemies to the spot.",
+    gravitation: "Its hits throw enemies much farther back.",
+    division: "Its hits set enemies burning.",
+    abrasion: "Its hits leave enemies sliding, 45% slower.",
+    progression: "Every 12 enemies it slays heal you by 1.",
+    illumination: "It is 20% more likely to hit critically.",
+    transformation: "It finishes off enemies below 15% health. Not elites or bosses.",
+    transportation: "Its hits can leap to a second enemy.",
+    cohesion: "It is 25% bigger.",
+    tension: "It strikes 20% more often."
+  };
+  var LEAD_COLORS = { adhesion: "#38b6ff", gravitation: "#a5b8ff", division: "#ff6b4a", abrasion: "#ffdc5e", progression: "#69db7c", illumination: "#ff9ec0", transformation: "#b197fc", transportation: "#e599f7", cohesion: "#f2a541", tension: "#a5d8ff" };
+  // When both halves share a surge, the second half's Order lends its other one.
+  function leadsFor(fusionId) {
+    const f = FUSIONS.find((x) => x.id === fusionId);
+    const a = SKILLS.find((s) => s.id === f.a), b = SKILLS.find((s) => s.id === f.b);
+    const other = b.element !== a.element ? b.element : ORDERS.find((o) => o.id === b.order).surges.find((s) => s !== a.element);
+    return [a.element, other];
+  }
+  // Glyphs: one for each skill. A combination keeps the ones its halves had.
+  var GLYPHS = {
+    quick: { name: "Swift", icon: "i_quick", color: "#9fd8ff", text: "It strikes 25% more often." },
+    vast: { name: "Vast", icon: "i_vast", color: "#c9b6ff", text: "It is 22% bigger." },
+    heavy: { name: "Heavy", icon: "i_heavy", color: "#ffb0a0", text: "It deals 30% more damage." },
+    keen: { name: "Keen", icon: "i_keen", color: "#ffd76a", text: "It is 25% more likely to hit critically." }
+  };
+  // Odium's bargains: one lies in every boss chest beside the artifacts. late: only
+  // from the second boss on. Effects are in mods, or where bargained() is checked.
+  var BARGAINS = [
+    { id: "wrath", name: "Odium's Wrath", icon: "sword", gain: "+50% damage", pay: "30% less max HP", mods: { dmg: 0.5 } },
+    { id: "thrill", name: "The Thrill", icon: "a_fang", gain: "+60% damage", pay: "Skills recharge 20% slower", mods: { dmg: 0.6, cd: -0.25 } },
+    { id: "champion", name: "Champion's Debt", icon: "a_bane", gain: "+80% damage to elites and bosses", pay: "20% less damage to everything else" },
+    { id: "unity", name: "False Unity", icon: "a_knot", gain: "Combinations deal 70% more damage", pay: "Single skills deal 40% less" },
+    { id: "alone", name: "Oathbreaker's Pride", icon: "a_hood", gain: "Single skills deal 70% more damage", pay: "Combinations deal 35% less" },
+    { id: "diagram", name: "The Diagram's Gamble", icon: "target", gain: "Critical hits deal 100% more", pay: "Normal hits deal 20% less" },
+    { id: "narrow", name: "Narrowed Sight", icon: "i_keen", gain: "+55% damage", pay: "Skills are 25% smaller", mods: { dmg: 0.55 } },
+    { id: "fever", name: "Voidlight Fever", icon: "clock", gain: "Skills recharge a third faster", pay: "20% less damage", mods: { cd: 1 / 3, dmg: -0.2 } },
+    { id: "revel", name: "Heart of the Revel", icon: "area", gain: "Skills are 40% bigger", pay: "Move 15% slower", mods: { speed: -0.15 } },
+    { id: "stoneform", name: "Stoneform", icon: "shield", gain: "Take 35% less damage", pay: "Move 20% slower", mods: { speed: -0.2 } },
+    { id: "voidwind", name: "Void Wind", icon: "boot", gain: "Move 25% faster", pay: "Take 25% more damage", mods: { speed: 0.25 } },
+    { id: "burden", name: "Highprince's Burden", icon: "heal", gain: "+100 max HP", pay: "Pickup radius is halved", mods: { maxHp: 100, magnet: -0.5 } },
+    { id: "hunger", name: "Nightblood's Hunger", icon: "a_dagger", gain: "Heal 1 HP for every 4 kills", pay: "No HP per second, and hearts don't heal you" },
+    { id: "rattle", name: "Death Rattles", icon: "a_book", gain: "+60% XP gained", pay: "20% less damage", mods: { xp: 0.6, dmg: -0.2 } },
+    { id: "ghostblood", name: "Ghostblood Contract", icon: "burst", gain: "Take two cards from every later boss chest", pay: "Bosses have 50% more health" },
+    { id: "scent", name: "Scent of Blood", icon: "magnet", gain: "Elites, and their skill chests, come twice as often", pay: "Elites move 40% faster" },
+    { id: "borrowed", name: "Borrowed Stormlight", icon: "a_hour", late: true, gain: "+8% damage every minute from now on", pay: "Lose 5 max HP every minute, down to 40" }
+  ];
+  var bargainById = (id) => BARGAINS.find((b) => b.id === id);
+  var bargained = (g, id) => g.bargains.includes(id);
+  // Spren that help for a few seconds when you reach them.
+  var SPREN = {
+    coldspren: { name: "Coldspren", color: "#a9ecff", time: 3.5, text: "The swarm freezes" },
+    gloryspren: { name: "Gloryspren", color: "#ffd76a", time: 7, text: "Every hit is critical" },
+    windspren: { name: "Windspren", color: "#cfe0ff", time: 6, text: "Nothing can hurt you, and you move faster" },
+    flamespren: { name: "Flamespren", color: "#ff8a4d", time: 7, text: "Skills recharge twice as fast" }
+  };
+  // How much harder each step of the Everstorm makes everything.
+  var STORM_HP = [1, 1.15, 1.35, 1.6], STORM_DMG = [1, 1.1, 1.2, 1.35], STORM_SPEED = [1, 1.03, 1.06, 1.1];
+  var MODE_NAMES = { standard: "Normal", everstorm: "Everstorm", endless: "Endless" };
+  var modeOf = (g) => g.hard ? "everstorm" : g.mode;
+  // Icons shared with Cursewake, drawn in a 50 x 50 box.
+  var SVG_ICONS = {
+    a_ash: "<path d=\"M25 20c-4-8-12-13-22-13 1 14 8 21 17 22l-6 15 11-8 11 8-6-15c9-1 16-8 17-22-10 0-18 5-22 13z\"/><circle cx=\"25\" cy=\"13\" r=\"6\"/><path d=\"M25 1l3 7h-6z\"/><path d=\"M10 13c3 5 7 8 12 9M40 13c-3 5-7 8-12 9\" fill=\"none\" stroke=\"#14211c\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    a_bane: "<path d=\"M14 45L33 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M24 6c8-5 19-2 22 6 2 7-1 13-5 17-1-6-4-10-9-13-4-2-8-2-12 0 0-4 1-7 4-10z\"/><path d=\"M20 10l-9-3 4 11z\"/>",
+    a_bone: "<path d=\"M10 8a6 6 0 0 1 10 3l19 19a6 6 0 1 1 1 9 6 6 0 1 1-9-1L12 19a6 6 0 1 1-2-11z\"/><path d=\"M33 5l3 6 6 2-6 3-3 6-2-6-6-3 6-2z\" fill=\"#e2473f\"/>",
+    a_book: "<path d=\"M4 9c8-3 15-2 21 3 6-5 13-6 21-3v32c-8-3-15-2-21 3-6-5-13-6-21-3z\"/><path d=\"M25 13v30M10 18c4-1 7 0 10 2M10 26c4-1 7 0 10 2M40 18c-4-1-7 0-10 2M40 26c-4-1-7 0-10 2\" fill=\"none\" stroke=\"#14211c\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    a_candle: "<path d=\"M16 24h18v20H16z\"/><path d=\"M9 43h32v4H9z\"/><path d=\"M25 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z\" fill=\"#ff9a45\"/><path d=\"M16 24h6v9a3 3 0 0 1-6 0z\" fill=\"#fff\"/><path d=\"M25 19v5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    a_dagger: "<path d=\"M25 2l6 9v19H19V11z\"/><path d=\"M12 30h26v5H12zM22 35h6v9h-6z\"/><circle cx=\"25\" cy=\"45\" r=\"4\"/><path d=\"M25 9v17\" fill=\"none\" stroke=\"#14211c\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    a_fang: "<path d=\"M8 5h34c1 6-2 9-7 10-1 12-4 20-10 26-6-6-9-14-10-26C10 14 7 11 8 5z\" fill=\"#f3ecd9\"/><path d=\"M18 25h14c-1 7-4 12-7 16-3-4-6-9-7-16z\"/><path d=\"M39 30c3 5 5 7 5 10a5 5 0 0 1-10 0c0-3 2-5 5-10z\"/>",
+    a_hood: "<path d=\"M25 3c12 4 17 16 17 41H8C8 19 13 7 25 3z\"/><path d=\"M25 14c7 3 9 10 9 18H16c0-8 2-15 9-18z\" fill=\"#14211c\"/><circle cx=\"21\" cy=\"26\" r=\"2\"/><circle cx=\"29\" cy=\"26\" r=\"2\"/>",
+    a_horn: "<path d=\"M45 6C42 27 28 41 7 42l-3-7c14-2 23-12 26-28z\"/><path d=\"M30 8l15-3M21 26l9 7M13 33l5 7\" fill=\"none\" stroke=\"#14211c\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>",
+    a_hour: "<path d=\"M9 4h32v6H9zM9 40h32v6H9z\"/><path d=\"M13 12h24c0 7-5 10-9 13 4 3 9 6 9 13H13c0-7 5-10 9-13-4-3-9-6-9-13z\"/><path d=\"M31 13l-5 6 4 3-5 5 3 4-4 6\" fill=\"none\" stroke=\"#14211c\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    a_idol: "<path d=\"M14 4h22l4 16-5 12 5 14H10l5-14-5-12z\"/><path d=\"M16 14h7v5h-7zM27 14h7v5h-7zM18 26h14v3H18z\" fill=\"#14211c\"/>",
+    a_jar: "<path d=\"M15 4h20v6H15zM13 12h24c6 5 7 10 7 18 0 10-8 16-19 16S6 40 6 30c0-8 1-13 7-18z\" fill-opacity=\".55\"/><path d=\"M15 4h20v6H15z\"/><path d=\"M25 19c6 6 8 9 8 13a8 8 0 0 1-16 0c0-4 2-7 8-13z\" fill=\"#fff\"/>",
+    a_knot: "<path d=\"M25 25c-6-9-18-9-18 0s12 9 18 0 18-9 18 0-12 9-18 0z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M25 25c-9-6-9-18 0-18s9 12 0 18-9 18 0 18 9-12 0-18z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    a_moon: "<path d=\"M31 4C17 5 7 14 7 26s10 20 21 20c6 0 11-2 15-6-13 1-22-6-22-17 0-8 4-15 10-19z\"/><path d=\"M37 12l2.500 6.500L46 21l-6.500 2.500L37 30l-2.500-6.500L28 21l6.500-2.500z\"/>",
+    a_pilgrim: "<path d=\"M12 18h26l6 27H6z\"/><path d=\"M17 18c0-20 16-20 16 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"25\" cy=\"32\" r=\"7\" fill=\"#14211c\"/><circle cx=\"25\" cy=\"32\" r=\"3.500\"/>",
+    a_quill: "<path d=\"M45 3C27 5 15 16 13 33l5 4C34 34 44 21 45 3z\"/><path d=\"M36 12L8 44\" fill=\"none\" stroke=\"#14211c\" stroke-width=\"2.500\"/><path d=\"M4 46h22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\"/>",
+    a_shears: "<path d=\"M10 3l17 27-5 3L6 9zM40 3L23 30l5 3L44 9z\"/><circle cx=\"16\" cy=\"39\" r=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><circle cx=\"34\" cy=\"39\" r=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/>",
+    a_sole: "<path d=\"M17 3c9 0 12 8 11 17-1 6-1 9 0 12H11c0-6-3-9-4-15C6 8 9 3 17 3zM11 36h17c1 7-3 11-8 11s-9-4-9-11z\"/><path d=\"M37 14l8 5-8 5M35 30l8 5-8 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    a_tear: "<path d=\"M25 3c10 15 16 21 16 29a16 16 0 0 1-32 0C9 24 15 18 25 3z\"/><path d=\"M25 3v44M9 32l16-9 16 9M25 23l-8 21M25 23l8 21\" fill=\"none\" stroke=\"#14211c\" stroke-width=\"2\"/>",
+    area: "<path d=\"M7 18V7h11M32 7h11v11M43 32v11H32M18 43H7V32M8 8l11 11M42 8L31 19M42 42L31 31M8 42l11-11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\"/>",
+    boot: "<path d=\"M14 6h15v20c5 5 14 4 15 11v6H14z\"/>",
+    burst: "<path d=\"M25 3l5 13 13-5-6 12 11 7-13 2 2 14-12-8-11 9 1-14-13-2 11-8-6-12 13 5z\"/>",
+    clock: "<path d=\"M25 6a19 19 0 1 0 .1 0zM25 14v12l8 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>",
+    h_haste: "<path d=\"M6 8h38v24H25L13 44V32H6z\"/><path d=\"M27 12l-9 10h7l-3 8 10-11h-7z\" fill=\"#14211c\"/>",
+    h_learn: "<path d=\"M9 5h26l7 7v33H9z\"/><path d=\"M16 17h18M16 25h18M16 33h11\" stroke=\"#14211c\" stroke-width=\"3\" stroke-linecap=\"round\"/>",
+    h_luck: "<path d=\"M17 20h16v26H17z\"/><path d=\"M25 2c5 6 6 8 6 11a6 6 0 0 1-12 0c0-3 1-5 6-11z\" fill=\"#c79be0\"/><path d=\"M17 27c5 0 4 8 8 8s4-8 8-8\" fill=\"none\" stroke=\"#14211c\" stroke-width=\"2.500\"/>",
+    h_might: "<path d=\"M7 44h36v-6H7zM25 4c2 9 12 12 12 22 0 6-5 10-12 10s-12-4-12-10c0-7 9-10 12-22z\"/>",
+    h_purse: "<path d=\"M17 12h16l10 20c2 9-5 14-18 14S5 41 7 32z\"/><path d=\"M15 4h20l-4 7H19z\"/><circle cx=\"25\" cy=\"30\" r=\"6\" fill=\"#14211c\"/>",
+    h_roll: "<path d=\"M8 8h34v34H8z\"/><circle cx=\"17\" cy=\"17\" r=\"4\" fill=\"#14211c\"/><circle cx=\"33\" cy=\"33\" r=\"4\" fill=\"#14211c\"/><circle cx=\"25\" cy=\"25\" r=\"4\" fill=\"#14211c\"/>",
+    h_swift: "<path d=\"M4 38c14 0 8-14 20-14S32 8 46 8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-dasharray=\"9 7\"/><circle cx=\"46\" cy=\"8\" r=\"4\"/><circle cx=\"5\" cy=\"38\" r=\"5\"/>",
+    h_vital: "<path d=\"M8 20h28v12c0 8-6 13-14 13S8 40 8 32z\"/><path d=\"M36 23h4c6 0 6 12-2 12h-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M15 15c-3-4 3-6 0-11M27 15c-3-4 3-6 0-11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"/>",
+    heal: "<path d=\"M25 43C-3 25 13 5 25 17c12-12 28 8 0 26z\"/>",
+    i_heavy: "<path d=\"M6 8h38v13H31v7h7v7H12v-7h7v-7H6z\"/><path d=\"M8 39h34v6H8z\"/>",
+    i_keen: "<path d=\"M4 25c10-17 32-17 42 0-10 17-32 17-42 0z\"/><path d=\"M25 14l5 11-5 11-5-11z\" fill=\"#14211c\"/>",
+    i_quick: "<path d=\"M7 8l15 17L7 42M25 8l15 17-15 17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+    i_vast: "<circle cx=\"25\" cy=\"25\" r=\"7\"/><circle cx=\"25\" cy=\"25\" r=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.500\"/><circle cx=\"25\" cy=\"25\" r=\"21\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-dasharray=\"7 5\"/>",
+    magnet: "<path d=\"M7 8h11v18a7 7 0 0 0 14 0V8h11v18a18 18 0 0 1-36 0z\"/><path d=\"M7 8h11v7H7zM32 8h11v7H32z\" fill=\"#fff\"/>",
+    shield: "<path d=\"M25 4l18 7c0 18-6 28-18 35C13 39 7 29 7 11z\"/>",
+    sword: "<path d=\"M41 5L20 28l3 4L45 9zM14 25l12 12-4 4-4-4-8 8-5-5 8-8-4-4z\"/>",
+    target: "<path d=\"M25 7a18 18 0 1 0 .1 0zM25 17a8 8 0 1 0 .1 0zM25 1v12M25 37v12M1 25h12M37 25h12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/>"
+  };
+  // Which drawing a new thing uses. Anything else shows its own glyph.
+  var ICON_OF = Object.fromEntries([
+    ...BARGAINS.map((b) => [b.id, b.icon]),
+    ...Object.keys(GLYPHS).map((k) => [k, GLYPHS[k].icon]),
+    ...TOWER.map((t) => [`tower-${t.id}`, t.icon]),
+    ["wits-flute", "a_horn"], ["captured-spren", "a_jar"], ["ardents-brushpen", "a_quill"], ["designs-pattern", "a_tear"],
+    ["vedel-mercy", "a_ash"], ["kalak-road", "a_sole"], ["talenel-vigil", "a_idol"], ["chanarach-guard", "a_moon"],
+    ["gavilar-sphere", "a_bone"], ["broam-purse", "a_pilgrim"], ["raysium-dagger", "a_shears"], ["dying-lamp", "a_candle"]
+  ]);
 
   // ============================================================
   // GAME SOURCE src/game/styles.ts — one look: flat, chunky, no outlines (shared with Hexmoor)
@@ -14794,7 +15036,15 @@ Error generating stack: ` + x.message + `
       dodge: 0,
       lifesteal: 0,
       pierceBonus: 0,
-      knockMul: 1
+      knockMul: 1,
+      areaMul: 1,
+      critMul: 2,
+      plainMul: 1,
+      comboMul: 1,
+      singleMul: 1,
+      bigMul: 1,
+      smallMul: 1,
+      takeMul: 1
     };
   }
   function applyMods(st, mods, scale = 1) {
@@ -14833,7 +15083,7 @@ Error generating stack: ` + x.message + `
       st.knockMul *= 1 + mods.knock * scale;
   }
   function familyCounts(g) {
-    const counts = { dawnshards: 0, shardblades: 0, fabrials: 0, honorblades: 0, plate: 0, orders: 0 };
+    const counts = Object.fromEntries(FAMILIES.map((f) => [f.id, 0]));
     for (const id of g.artifacts) {
       const a = artifactById(id);
       if (a)
@@ -14869,13 +15119,16 @@ Error generating stack: ` + x.message + `
           applyMods(st, fam.fullMods);
       }
     }
+    journeyStats(g, st);
     st.dr = clamp(st.dr, 0, 0.72);
     st.dodge = clamp(st.dodge, 0, 0.45);
     st.crit = clamp(st.crit, 0, 0.85);
-    st.cdMul = clamp(st.cdMul, 0.35, 1);
+    st.cdMul = clamp(st.cdMul, 0.35, 1.6);
     const prevMax = g.maxHp;
     g.stats = st;
-    g.maxHp = Math.round(g.order.hp + st.maxHpBonus);
+    g.maxHp = journeyMaxHp(g, g.order.hp + st.maxHpBonus);
+    for (const os of g.skills)
+      refreshSkill(g, os);
     if (g.maxHp > prevMax)
       g.hp += g.maxHp - prevMax;
     g.hp = clamp(g.hp, 0, g.maxHp);
@@ -14895,13 +15148,61 @@ Error generating stack: ` + x.message + `
   function makeOwnedSkill(def, lvl, cdT, angle) {
     return { def, lvl, cdT, angle, ss: skillStats(def, lvl), hitAt: new Map };
   }
-  function createGame(order, mode) {
-    const map = MAPS[Math.floor(Math.random() * MAPS.length)] ?? MAPS[0];
+  var runCount = 0;
+  function announce(g, text, sub, time) {
+    g.banner = g.subFor = text;
+    g.sub = sub;
+    g.bannerT = time;
+  }
+  function createGame(order, chosen, mapId) {
+    const hard = chosen === "everstorm", mode = hard ? "standard" : chosen;
+    const map = MAPS.find((m) => m.id === mapId) ?? MAPS[Math.floor(Math.random() * MAPS.length)] ?? MAPS[0];
     const sig = skillById(order.signature) ?? SKILLS[0];
     const g = {
       order,
       mode,
+      run: ++runCount,
+      hard,
       map,
+      // What lasts between runs, as it stood when this run began.
+      tower: { ...oaths.tower },
+      ideals: idealsOf(order.id),
+      gifts: ORDERS.filter((o) => idealsOf(o.id) === 3).map((o) => o.id),
+      storm: hard ? 2 : 0,
+      arena: null,
+      slain: 0,
+      paid: null,
+      vx: 0,
+      vy: 0,
+      camX: 0,
+      camY: 0,
+      stillFor: 0,
+      walkFor: 0,
+      moodDmg: 1,
+      moodHaste: 1,
+      glyphs: {},
+      leads: {},
+      leadFor: null,
+      bargains: [],
+      borrowedAt: 0,
+      borrowedSeen: 0,
+      second: false,
+      spren: {},
+      trailT: 7,
+      chrysT: 45,
+      pendingCaches: 0,
+      rolls: 1 + (oaths.tower.roll ?? 0),
+      rolled: 0,
+      freshRoll: true,
+      wardAt: 0,
+      illusionAt: 0,
+      revived: false,
+      healKills: 0,
+      dealt: {},
+      later: [],
+      fades: [],
+      sub: "",
+      subFor: "",
       t: 0,
       clock: 0,
       rewardPending: 0,
@@ -14969,12 +15270,17 @@ Error generating stack: ` + x.message + `
       stockShopId: -1,
       slowT: 0,
       fxScale: 1,
-      famCounts: { dawnshards: 0, shardblades: 0, fabrials: 0, honorblades: 0, plate: 0, orders: 0 },
+      famCounts: Object.fromEntries(FAMILIES.map((f) => [f.id, 0])),
       grid: new Map,
       gridPool: [],
       gridSeen: [],
       frame: 0
     };
+    g.currency = 25 * (oaths.tower.purse ?? 0);
+    if (g.ideals >= 2) {
+      const pool = ARTIFACTS.filter((a) => a.rarity === "common");
+      g.artifacts.push(pool[Math.floor(Math.random() * pool.length)].id);
+    }
     computeStats(g);
     g.hp = g.maxHp;
     return g;
@@ -15078,14 +15384,18 @@ Error generating stack: ` + x.message + `
     t.size = size;
     g.texts.push(t);
   }
+  var COMBO_IDS = new Set(FUSIONS.map((f) => f.id)), SKILL_IDS = new Set(SKILLS.map((s) => s.id));
   function damageEnemy(g, e, raw, opts) {
     if (e.hp <= 0)
       return;
-    const crit = Math.random() < g.stats.crit;
+    const key = opts.src ?? "other", lead = g.leads[key], small = !e.boss && !e.elite, st = g.stats;
+    const crit = withSpren(g, "gloryspren") || Math.random() < st.crit + 0.25 * glyphPower(g, key, "keen") + (lead === "illumination" ? 0.2 : 0);
     const elemMul = Math.max(g.stats.elemMul[opts.element], opts.element2 ? g.stats.elemMul[opts.element2] : 1);
     let dmg = raw * g.stats.dmgMul * g.order.dmgMul * elemMul * (opts.match ? 1.25 : 1);
-    if (crit)
-      dmg *= 2;
+    dmg *= g.moodDmg * (small ? st.smallMul : st.bigMul) * (COMBO_IDS.has(key) ? st.comboMul : SKILL_IDS.has(key) ? st.singleMul : 1);
+    if (hasArt(g, "designs-pattern") && e.hp > e.maxHp * 0.9)
+      dmg *= 1.45;
+    dmg *= crit ? st.critMul : st.plainMul;
     e.flash = 0.09;
     const shielded = e.shield > 0;
     if (shielded) {
@@ -15100,7 +15410,10 @@ Error generating stack: ` + x.message + `
         floatText(g, e.x, e.y - e.r - 22, "SHIELD DOWN!", "#a5d8ff", 17);
       }
     }
+    g.dealt[key] = (g.dealt[key] ?? 0) + Math.min(dmg, e.hp);
     e.hp -= dmg;
+    if (small && e.hp > 0 && e.hp < e.maxHp * 0.15 && (lead === "transformation" || hasArt(g, "raysium-dagger")))
+      e.hp = 0;
     if (opts.slow && opts.slow > 0) {
       e.slowF = Math.max(e.slowF, opts.slow);
       e.slowT = 1.4;
@@ -15115,8 +15428,11 @@ Error generating stack: ` + x.message + `
     if (!shielded && (crit || Math.random() < 0.26 * crowdFx(g))) {
       floatText(g, e.x, e.y - e.r - 4, String(Math.round(dmg)), opts.color ?? "#f3ecd9", crit ? 21 : 13);
     }
-    if (e.hp <= 0)
+    if (e.hp <= 0) {
       killEnemy(g, e);
+      onSlain(g, e, key);
+    } else if (lead && !opts.echo)
+      leadHit(g, e, raw, lead, opts);
   }
   function dropGems(g, e) {
     const chunks = g.gems.length > 180 ? 1 : e.xp >= 20 ? 5 : e.xp >= 5 ? 3 : 1;
@@ -15130,8 +15446,17 @@ Error generating stack: ` + x.message + `
       g.gems.push(gem);
     }
   }
+  // The fallen flash white and sink for a moment instead of blinking out.
+  function fadeAway(g, e) {
+    if (e.look && g.fades.length < 40)
+      g.fades.push({ x: e.x, y: e.y, r: e.r, look: e.look, elite: e.elite, face: g.px - e.x, wobble: e.wobble, life: 0.26 });
+  }
   function killEnemy(g, e) {
     g.kills += 1;
+    if (e.boss)
+      g.slain += 1;
+    else
+      fadeAway(g, e);
     burst(g, e.x, e.y, e.color, e.boss ? 46 : e.elite ? 26 : 8, e.boss ? 300 : 170);
     dropGems(g, e);
     if (e.boss && !e.finalBoss) {
@@ -15140,6 +15465,7 @@ Error generating stack: ` + x.message + `
           continue;
         other.hp = 0;
         g.kills += 1;
+        fadeAway(g, other);
         burst(g, other.x, other.y, other.color, other.elite ? 22 : 8, 190);
         dropGems(g, other);
       }
@@ -15151,6 +15477,10 @@ Error generating stack: ` + x.message + `
       g.rewardPending = 2;
       g.banner = `${e.name} DEFEATED!`;
       g.bannerT = 2.2;
+      if (e.bossId === "odium" && g.storm < 3) {
+        g.storm += 1;
+        announce(g, "THE EVERSTORM SPREADS", "Enemies grow stronger", 3);
+      }
       g.shake = Math.max(g.shake, 10);
     } else if (e.elite || e.boss) {
       g.pickups.push({ x: e.x, y: e.y, kind: "chest" });
@@ -15171,21 +15501,38 @@ Error generating stack: ` + x.message + `
     }
   }
   function hurtPlayer(g, raw) {
-    if (g.over || g.iframeT > 0)
+    if (g.over || g.iframeT > 0 || withSpren(g, "windspren"))
       return;
+    const ward = hasArt(g, "chanarach-guard") && g.t >= g.wardAt, illusion = g.order.id === "lightweavers" && g.t >= g.illusionAt;
+    if (ward || illusion) {
+      if (ward)
+        g.wardAt = g.t + 20;
+      else
+        g.illusionAt = g.t + 25;
+      g.iframeT = 0.8;
+      floatText(g, g.px, g.py - 30, ward ? "BLOCKED" : "ILLUSION", ward ? "#cfd8ff" : "#ff8fab", 16);
+      burst(g, g.px, g.py, ward ? "#cfd8ff" : "#ff8fab", 20, 230);
+      return;
+    }
     if (Math.random() < g.stats.dodge) {
       floatText(g, g.px, g.py - 30, "DODGE", "#e0fbfc", 15);
       g.iframeT = 0.2;
       return;
     }
-    const dmg = raw * (1 - g.stats.dr);
+    const dmg = raw * (1 - g.stats.dr) * g.stats.takeMul * STORM_DMG[g.storm] * (g.order.id === "stonewards" && g.stillFor > 1 ? 0.75 : 1);
     g.hp -= dmg;
     g.hurtT = 0.35;
     g.iframeT = 0.22;
     g.shake = Math.max(g.shake, 4);
     floatText(g, g.px, g.py - 30, `-${Math.round(dmg)}`, "#ff6b6b", 16);
     burst(g, g.px, g.py, "#ff6b6b", 6, 120);
-    if (g.hp <= 0) {
+    if (g.hp <= 0 && hasArt(g, "vedel-mercy") && !g.revived) {
+      g.revived = true;
+      g.hp = g.maxHp / 2;
+      g.iframeT = 2.5;
+      announce(g, "VEDEL'S MERCY", "You live again", 2.4);
+      burst(g, g.px, g.py, "#ffb347", 40, 320);
+    } else if (g.hp <= 0) {
       g.hp = 0;
       g.over = true;
       g.victory = false;
@@ -15265,13 +15612,13 @@ Error generating stack: ` + x.message + `
     const def = os.def;
     const ss = os.ss;
     const match = orderMatch(g, def);
-    os.cdT -= dt;
+    os.cdT -= dt * g.moodHaste;
     // Keep the time that ran over, so fast skills don't lose shots at low fps.
-    const recharge = () => Math.max(0, ss.cd * g.stats.cdMul + Math.max(os.cdT, -0.05));
+    const recharge = () => hasArt(g, "wits-flute") && (os.casts = (os.casts ?? 0) + 1) % 5 === 0 ? 0.12 : Math.max(0, ss.cd * g.stats.cdMul + Math.max(os.cdT, -0.05));
     if (def.kind === "orbit") {
       // Orbs hit whatever they pass through. cd is the re-hit time per enemy, and
       // recharge bonuses spin the ring faster.
-      const rehit = ss.cd * g.stats.cdMul;
+      const rehit = ss.cd * g.stats.cdMul / g.moodHaste;
       os.angle += def.speed * dt * (def.cd / rehit);
       if (os.cdT <= 0) {
         os.cdT = 0.05;
@@ -15286,6 +15633,7 @@ Error generating stack: ` + x.message + `
               os.hitAt.set(e, g.t);
               const d = Math.max(1, Math.hypot(e.x - g.px, e.y - g.py));
               damageEnemy(g, e, ss.dmg, {
+                src: def.id,
                 element: def.element,
                 element2: def.element2,
                 match,
@@ -15308,6 +15656,7 @@ Error generating stack: ` + x.message + `
           if (dist2(g.px, g.py, e.x, e.y) < (ss.radius + e.r) ** 2) {
             const d = Math.max(1, Math.hypot(e.x - g.px, e.y - g.py));
             damageEnemy(g, e, ss.dmg, {
+              src: def.id,
               element: def.element,
               element2: def.element2,
               match,
@@ -15369,7 +15718,7 @@ Error generating stack: ` + x.message + `
         pr.vx = Math.cos(a) * def.speed;
         pr.vy = Math.sin(a) * def.speed;
         pr.dmg = ss.dmg;
-        pr.r = def.kind === "boomerang" ? 15 : 8;
+        pr.r = (def.kind === "boomerang" ? 15 : 8) * ss.size;
         pr.pierce = def.pierce + g.stats.pierceBonus;
         pr.color = def.color;
         pr.slow = def.slow;
@@ -15400,6 +15749,7 @@ Error generating stack: ` + x.message + `
         if (dist2(g.px, g.py, e.x, e.y) < (ss.radius + e.r) ** 2) {
           const d = Math.max(1, Math.hypot(e.x - g.px, e.y - g.py));
           damageEnemy(g, e, ss.dmg, {
+            src: def.id,
             element: def.element,
             element2: def.element2,
             match,
@@ -15428,7 +15778,7 @@ Error generating stack: ` + x.message + `
         if (!next) {
           // Nobody left to jump to: the spare links strike the last target at half power.
           for (let k = i;k < ss.count && last && last.hp > 0; k++)
-            damageEnemy(g, last, ss.dmg * 0.5 * Math.pow(0.93, k), { element: def.element, element2: def.element2, match, color: def.color });
+            damageEnemy(g, last, ss.dmg * 0.5 * Math.pow(0.93, k), { src: def.id, element: def.element, element2: def.element2, match, color: def.color });
           break;
         }
         last = next;
@@ -15439,6 +15789,7 @@ Error generating stack: ` + x.message + `
         const kx = yank ? cx - next.x : next.x - g.px, ky = yank ? cy - next.y : next.y - g.py;
         const kd = Math.max(1, Math.hypot(kx, ky));
         damageEnemy(g, next, ss.dmg * Math.pow(0.93, i), {
+          src: def.id,
           element: def.element,
           element2: def.element2,
           match,
@@ -15480,6 +15831,7 @@ Error generating stack: ` + x.message + `
           if (dist2(tx, ty, e.x, e.y) < (blast + e.r) ** 2) {
             const d = Math.max(1, Math.hypot(e.x - tx, e.y - ty));
             damageEnemy(g, e, ss.dmg, {
+              src: def.id,
               element: def.element,
               element2: def.element2,
               match,
@@ -15511,7 +15863,7 @@ Error generating stack: ` + x.message + `
         let score = 0;
         for (const e of near) {
           const ex2 = e.x - g.px, ey2 = e.y - g.py;
-          if (ex2 * ux + ey2 * uy > -e.r && Math.abs(ex2 * uy - ey2 * ux) < 36 + e.r)
+          if (ex2 * ux + ey2 * uy > -e.r && Math.abs(ex2 * uy - ey2 * ux) < 36 * ss.size + e.r)
             score += e.boss ? 8 : e.elite ? 4 : 1;
         }
         if (score > bestScore) {
@@ -15521,7 +15873,7 @@ Error generating stack: ` + x.message + `
       }
       const ex = g.px + Math.cos(a) * ss.radius;
       const ey = g.py + Math.sin(a) * ss.radius;
-      g.beams.push({ x1: g.px, y1: g.py, x2: ex, y2: ey, life: 0.38, maxLife: 0.38, color: def.color, fx: def.id });
+      g.beams.push({ x1: g.px, y1: g.py, x2: ex, y2: ey, life: 0.38, maxLife: 0.38, color: def.color, fx: def.id, size: ss.size });
       g.shake = Math.max(g.shake, 3);
       const dx = ex - g.px, dy = ey - g.py;
       const len2 = dx * dx + dy * dy;
@@ -15530,8 +15882,9 @@ Error generating stack: ` + x.message + `
           continue;
         const tt = clamp(((e.x - g.px) * dx + (e.y - g.py) * dy) / len2, 0, 1);
         const qx = g.px + tt * dx, qy = g.py + tt * dy;
-        if (dist2(qx, qy, e.x, e.y) < (36 + e.r) ** 2) {
+        if (dist2(qx, qy, e.x, e.y) < (36 * ss.size + e.r) ** 2) {
           damageEnemy(g, e, ss.dmg, {
+            src: def.id,
             element: def.element,
             element2: def.element2,
             match,
@@ -16028,7 +16381,7 @@ Error generating stack: ` + x.message + `
     const type = faction[chosen];
     const stageMul = 1 + Math.floor(g.bossCount / 2) * 0.12;
     const at = atX === undefined ? spawnPoint(g, spawnAngle(g), elite ? 80 : 54) : null;
-    const hp = type.hp * hpScale(g) * stageMul * (elite ? g.clock < 300 ? 8 : 11 : 1);
+    const hp = type.hp * hpScale(g) * stageMul * STORM_HP[g.storm] * (elite ? g.clock < 300 ? 8 : 11 : 1);
     if (!elite && g.enemies.length >= MAX_ENEMIES) {
       let target;
       for (let tries = 0;tries < 10 && !target; tries++) {
@@ -16055,7 +16408,7 @@ Error generating stack: ` + x.message + `
       vy: 0,
       hp,
       maxHp: hp,
-      speed: type.speed * rand(0.88, 1.12) * (elite ? 0.95 : 1),
+      speed: type.speed * rand(0.88, 1.12) * STORM_SPEED[g.storm] * (elite ? bargained(g, "scent") ? 1.33 : 0.95 : 1),
       dmg: type.dmg * dmgScale(g) * (elite ? 1.7 : 1),
       r: type.r * (elite ? 1.55 : 1),
       color: faction.color,
@@ -16098,9 +16451,12 @@ Error generating stack: ` + x.message + `
     const rank = def.id === "odium" ? odiumFight(idx) : 1;
     // Builds grow much faster than bosses did: from the third boss on they need
     // the extra health to last long enough to use their abilities.
-    const hp = (def.id === "odium" ? 30000 * (0.5 + rank * 0.5) : def.hpBase * (1 + idx * 0.6) * (idx >= 2 ? 1.9 : 1) * (1 + cycle * 0.5)) * (0.7 + hpScale(g) * 0.45);
+    const hp = (def.id === "odium" ? 30000 * (0.5 + rank * 0.5) : def.hpBase * (1 + idx * 0.6) * (idx >= 2 ? 1.9 : 1) * (1 + cycle * 0.5)) * (0.7 + hpScale(g) * 0.45) * STORM_HP[g.storm] * (bargained(g, "ghostblood") ? 1.5 : 1);
     const r = def.r + Math.min(18, (rank - 1) * 5);
-    const at = spawnPoint(g, Math.random() * Math.PI * 2, def.r + 40, 440);
+    // Every boss is fought inside a ring of standing stones.
+    g.arena = { x: g.px, y: g.py, r: def.tier === "big" ? 550 : 460, color: def.color, born: g.t };
+    const side = Math.random() * Math.PI * 2;
+    const at = { x: g.px + Math.cos(side) * g.arena.r * 0.72, y: g.py + Math.sin(side) * g.arena.r * 0.72 };
     g.enemies.push({
       x: at.x,
       y: at.y,
@@ -16441,14 +16797,24 @@ Error generating stack: ` + x.message + `
     if (g.moving)
       g.walkT += dt * 11;
     g.slowT = Math.max(0, g.slowT - dt);
+    // Eases into a run and stops almost at once; the view looks a little ahead.
+    let wantX = 0, wantY = 0;
     if (mag > 0.06) {
       const nx = moveX / Math.max(1, mag), ny = moveY / Math.max(1, mag);
-      const sp = g.order.speed * g.stats.speedMul * Math.min(1, mag * 1.7) * (g.slowT > 0 ? 0.52 : 1);
-      g.px += nx * sp * dt;
-      g.py += ny * sp * dt;
+      const sp = g.order.speed * g.stats.speedMul * Math.min(1, mag * 1.7) * (g.slowT > 0 ? 0.52 : 1) * (withSpren(g, "windspren") ? 1.35 : 1);
+      wantX = nx * sp;
+      wantY = ny * sp;
       g.faceX = nx;
       g.faceY = ny;
     }
+    const ease = 1 - Math.exp(-(mag > 0.06 ? 18 : 34) * dt), drift = 1 - Math.exp(-2.6 * dt);
+    g.vx += (wantX - g.vx) * ease;
+    g.vy += (wantY - g.vy) * ease;
+    g.px += g.vx * dt;
+    g.py += g.vy * dt;
+    g.camX += (g.vx * 0.12 - g.camX) * drift;
+    g.camY += (g.vy * 0.12 - g.camY) * drift;
+    updateMood(g, dt);
     g.hp = clamp(g.hp + g.stats.regen * dt, 0, g.maxHp);
     if (!clockFrozen) {
       g.spawnT -= dt;
@@ -16462,7 +16828,7 @@ Error generating stack: ` + x.message + `
       }
       g.eliteT -= dt;
       if (g.eliteT <= 0) {
-        g.eliteT = 78;
+        g.eliteT = bargained(g, "scent") ? 39 : 78;
         spawnEnemy(g, true);
       }
       const shopAt = nextShopAt(g);
@@ -16519,6 +16885,8 @@ Error generating stack: ` + x.message + `
       }
     }
     if (!clockFrozen)
+      explore(g, dt);
+    if (!clockFrozen)
       g.magnetSpawnT -= dt;
     if (!clockFrozen && g.magnetSpawnT <= 0) {
       g.magnetSpawnT = rand(52, 82);
@@ -16532,6 +16900,12 @@ Error generating stack: ` + x.message + `
     rebuildGrid(g);
     for (const os of g.skills)
       fireSkill(g, os, dt);
+    for (const l of g.later) {
+      l.t -= dt;
+      if (l.t <= 0)
+        burstAsh(g, l.x, l.y);
+    }
+    compactInPlace(g.later, (l) => l.t > 0);
     for (const p of g.projs) {
       p.life -= dt;
       if (p.boomerang) {
@@ -16577,6 +16951,7 @@ Error generating stack: ` + x.message + `
                 p.hit.add(e);
                 const d = Math.max(1, Math.hypot(p.vx, p.vy));
                 damageEnemy(g, e, p.dmg, {
+                  src: p.skillId,
                   element: p.element,
                   element2: p.element2,
                   match: p.orderMatch,
@@ -16655,7 +17030,20 @@ Error generating stack: ` + x.message + `
       if (e.slowT <= 0)
         e.slowF = 0;
       e.stunT = Math.max(0, e.stunT - edt);
-      e.wobble += edt * 6;
+      if (e.coldT > 0)
+        e.coldT -= edt;
+      if (e.burnT > 0) {
+        e.burnT -= edt;
+        e.burnTick -= edt;
+        if (e.burnTick <= 0) {
+          e.burnTick = 0.5;
+          damageEnemy(g, e, e.burnDmg, { element: "division", src: e.burnKey, echo: true, color: "#ff8a4d" });
+          if (e.hp <= 0)
+            continue;
+        }
+      }
+      if (e.stunT <= 0)
+        e.wobble += edt * 6;
       const dx = dx0, dy = dy0;
       const d = Math.max(1, Math.hypot(dx, dy));
       if (e.stunT <= 0 && e.chargeT > 0) {
@@ -16719,6 +17107,8 @@ Error generating stack: ` + x.message + `
         e.vx = e.vy = 0;
       }
     }
+    if (g.arena)
+      updateArena(g);
     for (let ai = 0;ai < g.enemies.length; ai++) {
       const a = g.enemies[ai];
       if (a.hp <= 0 || a.boss)
@@ -16832,8 +17222,12 @@ Error generating stack: ` + x.message + `
         continue;
       }
       if (dist2(pk.x, pk.y, g.px, g.py) < 38 ** 2) {
-        if (pk.kind === "heal") {
-          const amt = Math.round(g.maxHp * 0.3);
+        if (pk.kind === "spren") {
+          takeSpren(g, pk.spren);
+        } else if (pk.kind === "chrysalis") {
+          openChrysalis(g, pk.x, pk.y);
+        } else if (pk.kind === "heal") {
+          const amt = bargained(g, "hunger") ? 0 : Math.round(g.maxHp * 0.3 * (g.order.id === "bondsmiths" ? 1.5 : 1));
           g.hp = clamp(g.hp + amt, 0, g.maxHp);
           floatText(g, g.px, g.py - 40, `+${amt} HP`, "#69db7c", 18);
         } else if (pk.kind === "chest") {
@@ -16869,7 +17263,10 @@ Error generating stack: ` + x.message + `
         pk.x = Number.NaN;
       }
     }
-    compactInPlace(g.pickups, (pk) => !Number.isNaN(pk.x));
+    compactInPlace(g.pickups, (pk) => !Number.isNaN(pk.x) && !(pk.until < g.t));
+    for (const f of g.fades)
+      f.life -= dt;
+    compactInPlace(g.fades, (f) => f.life > 0);
     const particleDamp = Math.pow(0.92, dt * 60);
     for (const p of g.particles) {
       p.life -= dt;
@@ -16939,6 +17336,7 @@ Error generating stack: ` + x.message + `
   // skillsOnly: what a skill chest offers. Boosts only fill in once skills run out.
   function levelChoices(g, skillsOnly = false) {
     const choices = [];
+    const wanted = !skillsOnly && g.famCounts.wits >= 4 ? 4 : 3;
     const readyFusions = FUSIONS.filter((f) => {
       if (g.skills.some((s) => s.def.id === f.id))
         return false;
@@ -17014,8 +17412,11 @@ Error generating stack: ` + x.message + `
         });
       }
     }
-    choices.push(...weightedPick(pool, 3 - choices.length));
-    while (choices.length < 3) {
+    const glyph = glyphCard(g);
+    if (glyph)
+      pool.push({ w: 2.2, item: glyph });
+    choices.push(...weightedPick(pool, wanted - choices.length));
+    while (choices.length < wanted) {
       choices.push({
         kind: "heal",
         id: "heal",
@@ -17028,11 +17429,12 @@ Error generating stack: ` + x.message + `
     }
     return choices;
   }
+  var luckFor = (g, a) => a.rarity === "rare" || a.rarity === "epic" ? 1 + 0.35 * (g.tower.luck ?? 0) : 1;
   function artifactChoices(g) {
     const counts = familyCounts(g);
     const pool = ARTIFACTS.filter((a) => !g.artifacts.includes(a.id)).map((a) => {
       const owned = counts[a.family];
-      let w = (1 + owned * 2.2) * RARITY_INFO[a.rarity].chestWeight;
+      let w = (1 + owned * 2.2) * RARITY_INFO[a.rarity].chestWeight * luckFor(g, a);
       if (a.family === "dawnshards" && owned >= 3)
         w *= 2.4;
       const fam = familyById(a.family);
@@ -17087,7 +17489,7 @@ Error generating stack: ` + x.message + `
     const counts = familyCounts(g);
     const pool = ARTIFACTS.filter((a) => !g.artifacts.includes(a.id)).map((a) => ({
       item: a,
-      w: (1 + counts[a.family] * 1.8) * RARITY_INFO[a.rarity].shopWeight
+      w: (1 + counts[a.family] * 1.8) * RARITY_INFO[a.rarity].shopWeight * luckFor(g, a)
     }));
     const picked = weightedPick(pool, 3);
     const hasRarePlus = picked.some((a) => a.rarity === "rare" || a.rarity === "epic");
@@ -17122,6 +17524,7 @@ Error generating stack: ` + x.message + `
       if (!e.boss)
         e.stunT = Math.max(e.stunT, 0.6);
       damageEnemy(g, e, dmg, {
+        src: "burst",
         element: sig?.element ?? "division",
         match: true,
         knock: 560,
@@ -17135,18 +17538,26 @@ Error generating stack: ` + x.message + `
     if (c.kind === "skill-new") {
       const def = skillById(c.id);
       if (def)
+        {
         g.skills.push(makeOwnedSkill(def, 1, 0.2, Math.random() * 6));
+        refreshSkill(g, g.skills[g.skills.length - 1]);
+      }
     } else if (c.kind === "skill-up") {
       const os = g.skills.find((s) => s.def.id === c.id);
       if (os) {
         os.lvl = Math.min(MAX_SKILL_LVL, os.lvl + 1);
-        os.ss = skillStats(os.def, os.lvl);
+        refreshSkill(g, os);
       }
     } else if (c.kind === "fusion") {
       const f = FUSIONS.find((x) => x.id === c.id);
       if (f) {
         g.skills = g.skills.filter((s) => s.def.id !== f.a && s.def.id !== f.b);
         g.skills.push(makeOwnedSkill(f.result, 1, 0.2, 0));
+        g.glyphs[f.id] = [...g.glyphs[f.a] ?? [], ...g.glyphs[f.b] ?? []];
+        delete g.glyphs[f.a];
+        delete g.glyphs[f.b];
+        g.leadFor = f.id;
+        refreshSkill(g, g.skills[g.skills.length - 1]);
         g.banner = `${f.name.toUpperCase()}!`;
         g.bannerT = 2.4;
         burst(g, g.px, g.py, f.result.color, 40, 300);
@@ -17156,6 +17567,14 @@ Error generating stack: ` + x.message + `
       if (c.id === "vitality")
         g.hp = clamp(g.hp + 25, 0, g.maxHp + 25);
       computeStats(g);
+    } else if (c.kind === "glyph") {
+      (g.glyphs[c.skill] ??= []).push(c.id);
+      computeStats(g);
+    } else if (c.kind === "lead") {
+      g.leads[g.leadFor] = c.id;
+      computeStats(g);
+    } else if (c.kind === "bargain") {
+      takeBargain(g, c.id);
     } else if (c.kind === "artifact") {
       grantArtifact(g, c.id);
     } else if (c.kind === "heal") {
@@ -17191,15 +17610,19 @@ Error generating stack: ` + x.message + `
     tctx.clip();
     tctx.setTransform(dpr, 0, 0, dpr, ox * dpr, oy * dpr);
     drawThemedMap(tctx, g.map, camX, camY, Q, Q);
+    if (chunk.done === 0)
+      chunk.storm = g.storm;
+    paintStorm(tctx, camX, camY, Q, Q, 0, chunk.storm);
     tctx.restore();
     chunk.done += 1;
   }
   function drawMapLayer(ctx, g, camX, camY, w, h, styleId, quality, dpr, crowd) {
     const cx0 = Math.floor(camX / MAP_CHUNK), cx1 = Math.floor((camX + w) / MAP_CHUNK);
     const cy0 = Math.floor(camY / MAP_CHUNK), cy1 = Math.floor((camY + h) / MAP_CHUNK);
+    let spread = false;
     for (let cy = cy0;cy <= cy1; cy++) {
       for (let cx = cx0;cx <= cx1; cx++) {
-        const key = `${g.map.id}|${styleId}|${cx},${cy}`;
+        const key = `${g.map.id}|${styleId}|${g.run}|${cx},${cy}`;
         let chunk = mapChunks.get(key);
         if (!chunk) {
           chunk = newMapChunk(dpr);
@@ -17209,6 +17632,13 @@ Error generating stack: ` + x.message + `
         }
         while (chunk.done < 4)
           paintMapQuarter(g, chunk, cx, cy, styleId);
+        // The Everstorm creeps over ground already on screen, one chunk per frame.
+        if (chunk.storm < g.storm && !spread) {
+          spread = true;
+          chunk.tctx.setTransform(chunk.dpr, 0, 0, chunk.dpr, 0, 0);
+          paintStorm(chunk.tctx, cx * MAP_CHUNK, cy * MAP_CHUNK, MAP_CHUNK, MAP_CHUNK, chunk.storm, g.storm);
+          chunk.storm = g.storm;
+        }
         chunk.used = ++mapChunkClock;
         const dx = cx * MAP_CHUNK - camX, dy = cy * MAP_CHUNK - camY;
         const x0 = Math.round(dx * dpr) / dpr, y0 = Math.round(dy * dpr) / dpr;
@@ -17239,7 +17669,7 @@ Error generating stack: ` + x.message + `
     let best = null, bestD = Infinity, bx = 0, by = 0;
     for (let cy = Math.floor(top / MAP_CHUNK);cy <= Math.floor(bottom / MAP_CHUNK); cy++) {
       for (let cx = Math.floor(left / MAP_CHUNK);cx <= Math.floor(right / MAP_CHUNK); cx++) {
-        const key = `${g.map.id}|${styleId}|${cx},${cy}`;
+        const key = `${g.map.id}|${styleId}|${g.run}|${cx},${cy}`;
         const chunk = mapChunks.get(key);
         if (chunk && chunk.done === 4)
           continue;
@@ -17655,6 +18085,65 @@ Error generating stack: ` + x.message + `
       c.fillStyle = "#4a2712";
       c.fillRect(-2, -9, 4, 7);
     },
+    coldspren: (c) => {
+      for (const [x, h, a] of [[-11, 17, -0.4], [11, 18, 0.4], [-4, 26, -0.12], [5, 24, 0.14]])
+        fxAt(c, x * 0.7, 14, a, 1, () => {
+          fxPath(c, [[-5, 0], [0, -h * 1.35], [5, 0]], "#a9ecff");
+          fxPath(c, [[-5, 0], [0, -h * 1.35], [0, 0]], "#ffffff");
+        });
+    },
+    gloryspren: (c) => {
+      for (const [x, y, r] of [[0, -11, 6], [-11, 1, 5], [10, 2, 5.5], [-2, 12, 4.5], [14, -13, 3.2], [-14, -11, 3]]) {
+        fxCircle(c, x, y, r + 2.5, "#ffb02e80");
+        fxCircle(c, x, y, r, "#ffd76a");
+        fxCircle(c, x - r * 0.3, y - r * 0.3, r * 0.4, "#ffffff");
+      }
+    },
+    windspren: (c) => {
+      const ribbon = [[-20, 10], [-9, 1], [3, 9], [12, 0], [4, -10], [-6, -6], [-3, 3], [18, -16]];
+      fxLine(c, ribbon, "#7fa8ff", 8);
+      fxLine(c, ribbon, "#e4eeff", 4);
+      fxCircle(c, 18, -16, 5, "#ffffff");
+    },
+    flamespren: (c) => {
+      for (const [k, f] of [[1, "#ff6a3d"], [0.66, "#ffb04a"], [0.34, "#fff0b8"]]) {
+        c.beginPath();
+        c.moveTo(0, 18);
+        c.bezierCurveTo(-20 * k, 18, -16 * k, -2 * k, -7 * k, 18 - 28 * k);
+        c.quadraticCurveTo(-4 * k, 18 - 20 * k, 1 * k, 18 - 40 * k);
+        c.bezierCurveTo(6 * k, 18 - 26 * k, 20 * k, 18 - 18 * k, 0, 18);
+        c.fillStyle = f;
+        c.fill();
+      }
+      for (const x of [-4, 4])
+        fxCircle(c, x, 8, 1.7, "#5a1d10");
+    },
+    chrysalis: (c) => {
+      c.beginPath();
+      c.ellipse(0, 25, 28, 8, 0, 0, Math.PI * 2);
+      c.fillStyle = "#0007";
+      c.fill();
+      const husk = (k, f) => {
+        c.beginPath();
+        c.moveTo(0, -36 * k);
+        c.bezierCurveTo(26 * k, -24 * k, 27 * k, 14 * k, 9 * k, 27 * k);
+        c.lineTo(-9 * k, 27 * k);
+        c.bezierCurveTo(-27 * k, 14 * k, -26 * k, -24 * k, 0, -36 * k);
+        c.fillStyle = f;
+        c.fill();
+      };
+      husk(1, "#4a3452");
+      husk(0.86, "#7b5a80");
+      for (const y of [-14, 0, 14])
+        fxLine(c, [[-20, y - 4], [0, y + 5], [20, y - 4]], "#4a3452", 3.5);
+      c.shadowColor = "#9fffd0";
+      c.shadowBlur = 16;
+      fxPath(c, [[0, -15], [9, -1], [0, 15], [-9, -1]], "#59d99a");
+      c.shadowBlur = 0;
+      fxPath(c, [[0, -15], [0, 15], [-9, -1]], "#c9ffe4");
+      for (const [x, k] of [[-22, 1], [22, -1]])
+        fxLine(c, [[x * 0.6, 22], [x, 14], [x * 1.15, 24]], "#4a3452", 4);
+    },
     shop: (c, accent) => {
       c.beginPath();
       c.ellipse(4, 27, 44, 10, 0, 0, Math.PI * 2);
@@ -17673,10 +18162,18 @@ Error generating stack: ` + x.message + `
     }
   };
   function fxPickup(kind, tint = "") {
-    const [w, h] = kind === "shop" ? [100, 100] : [52, 52];
+    const [w, h] = kind === "shop" ? [100, 100] : kind === "chrysalis" ? [76, 76] : [52, 52];
     return fxSprite(`pickup|${kind}|${tint}`, w, h, (c) => FX_PICKUPS[kind](c, tint));
   }
   function drawPickup(ctx, g, pk, x, y, map) {
+    if (pk.kind === "spren" || pk.kind === "chrysalis") {
+      const spren = pk.kind === "spren", half = spren ? 26 : 38;
+      if (spren && pk.until - g.t < 5 && Math.floor(g.t * 6) % 2)
+        return;
+      drawGlow(ctx, x, y, (spren ? 50 : 74) + Math.sin(g.t * 4) * 4, spren ? SPREN[pk.spren].color : "#7fe6b8", 0.6);
+      ctx.drawImage(fxPickup(spren ? pk.spren : "chrysalis"), x - half, y - half, half * 2, half * 2);
+      return;
+    }
     const skills = pk.kind === "chest" && !pk.reward;
     const tint = pk.kind === "chest" ? skills ? "#8fd8ff" : "#ffd76a" : pk.kind === "shop" ? map.accent : "";
     const glow = { heal: "#ff8a7a", magnet: "#9fe08a", bomb: "#ff8a3d" }[pk.kind] ?? (skills ? "#6fd3ff" : "#ffd76a");
@@ -18262,7 +18759,7 @@ Error generating stack: ` + x.message + `
   function drawSpellBeam(ctx, b, x0, y0, x1, y1) {
     const art = FX_BEAMS[b.fx], p = 1 - b.life / b.maxLife;
     const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy), n = Math.max(1, Math.round(len / 64)), w = len / n;
-    const h = 72 * (p < 0.15 ? p / 0.15 : Math.pow(1 - (p - 0.15) / 0.85, 0.6));
+    const h = 72 * (b.size ?? 1) * (p < 0.15 ? p / 0.15 : Math.pow(1 - (p - 0.15) / 0.85, 0.6));
     const tile = fxSprite(`beam|${b.fx}`, 64, 72, (c) => art.tile(c, b.color));
     const end = fxSprite(`bend|${b.fx}`, 96, 96, (c) => art.end(c, b.color));
     ctx.save();
@@ -18381,7 +18878,7 @@ Error generating stack: ` + x.message + `
     if (!src) {
       const def = skillById(id) ?? FUSIONS.find((f) => f.id === id)?.result;
       if (!def)
-        return jsx_runtime.jsx("span", { className, style, "aria-hidden": "true", children: glyph });
+        return ICON_OF[id] ? import_react.createElement(VectorIcon, { name: ICON_OF[id], color: "currentColor" }) : jsx_runtime.jsx("span", { className, style, "aria-hidden": "true", children: glyph });
       const canvas = document.createElement("canvas");
       canvas.width = canvas.height = 128;
       const c = canvas.getContext("2d");
@@ -18397,12 +18894,21 @@ Error generating stack: ` + x.message + `
   var drawOrder = [];
   var textFonts = new Map;
   var hurtGradients = new Map;
+  var calmMotion = typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  function frostSprite() {
+    return fxSprite("frost", 64, 64, (c) => {
+      const pts = around(12, (a, i) => polar(a, i % 2 ? 22 : 28));
+      fxPath(c, pts, "#a9ecff70");
+      fxLine(c, pts, "#e8fbffd0", 2.5, true);
+      fxLine(c, [[-10, -16], [-16, -4], [-12, 6]], "#ffffffc0", 3);
+    });
+  }
   function drawGame(ctx, g, w, h, styleId, quality = 2, dpr = 1, explicitHigh = false) {
     const map = g.map;
     const shakeX = g.shake > 0 ? rand(-g.shake, g.shake) : 0;
     const shakeY = g.shake > 0 ? rand(-g.shake, g.shake) : 0;
-    const camX = g.px - w / 2 + shakeX;
-    const camY = g.py - h / 2 + shakeY;
+    const camX = g.px + g.camX - w / 2 + shakeX;
+    const camY = g.py + g.camY - h / 2 + shakeY;
     drawOrder.length = 0;
     for (const e of g.enemies) {
       const ex = e.x - camX, ey = e.y - camY;
@@ -18420,6 +18926,8 @@ Error generating stack: ` + x.message + `
     const sx = (x) => x - camX;
     const sy = (y) => y - camY;
     drawMapLayer(ctx, g, camX, camY, w, h, styleId, quality, dpr, crowd);
+    if (g.arena)
+      drawArena(ctx, g, sx, sy, w, h, false);
     // Stormlight pools on the ground around the Radiant and the big threats.
     ctx.globalCompositeOperation = "lighter";
     if (quality > 0)
@@ -18501,6 +19009,15 @@ Error generating stack: ` + x.message + `
       else
         drawNova(ctx, r, x, y);
     }
+    if (!veryLean)
+      for (const f of g.fades) {
+        const k = f.life / 0.26, x = sx(f.x), y = sy(f.y);
+        if (x < -80 || y < -80 || x > w + 80 || y > h + 80)
+          continue;
+        ctx.globalAlpha = k * 0.8;
+        drawEnemyFigure(ctx, f.look, x, y - 2 + (1 - k) * f.r * 0.5, f.r / 16.5 * (0.7 + 0.3 * k), f.face, f.wobble, k > 0.6, f.elite);
+        ctx.globalAlpha = 1;
+      }
     for (const e of drawOrder) {
       const x = sx(e.x), y = sy(e.y);
       if (e.boss || !e.look) {
@@ -18607,7 +19124,11 @@ Error generating stack: ` + x.message + `
         ctx.fillStyle = "#ffd76a";
         ctx.fillText(properCase(e.name), x, y - e.r * 2.15 - 12);
       }
-      if (e.stunT > 0) {
+      if (e.burnT > 0 && !lean)
+        drawGlow(ctx, x, y - e.r * 0.3, e.r * 1.6, "#ff8a4d", 0.4);
+      if (e.coldT > 0)
+        drawFx(ctx, frostSprite(), x, y, e.r * 2.7, e.r * 2.7, 0);
+      else if (e.stunT > 0) {
         ctx.fillStyle = "#ffd43b";
         ctx.font = `bold ${Math.round(e.r)}px system-ui`;
         ctx.textAlign = "center";
@@ -18645,6 +19166,9 @@ Error generating stack: ` + x.message + `
       ctx.ellipse(x, y + 24, 18, 6, 0, 0, Math.PI * 2);
       ctx.fillStyle = "#0006";
       ctx.fill();
+      for (const id in SPREN)
+        if (withSpren(g, id))
+          drawGlow(ctx, x, y, 46 + Math.sin(g.t * 8) * 4, SPREN[id].color, Math.min(0.75, (g.spren[id] - g.t) * 0.8));
       if (g.iframeT > 0 && Math.floor(g.t * 18) % 2 === 0)
         ctx.globalAlpha = 0.45;
       drawRadiantFigure(ctx, g.order.color, g.order.color2, x, y - 2, 1.02, g.faceX, g.walkT, g.moving, g.t);
@@ -18654,6 +19178,8 @@ Error generating stack: ` + x.message + `
       ctx.fillStyle = "#e2473f";
       ctx.fillRect(x - 20, y + 34, 40 * clamp(g.hp / g.maxHp, 0, 1), 5);
     }
+    if (g.arena)
+      drawArena(ctx, g, sx, sy, w, h, true);
     for (const p of g.projs) {
       const x = sx(p.x), y = sy(p.y);
       if (x < -70 || y < -70 || x > w + 70 || y > h + 70)
@@ -18812,7 +19338,9 @@ Error generating stack: ` + x.message + `
         pointAt(e.x, e.y, bossDefById(e.bossId)?.color ?? "#e2473f");
     }
     for (const pk of g.pickups) {
-      if (pk.kind === "shop" || pk.kind === "chest")
+      if (pk.kind === "chrysalis")
+        pointAt(pk.x, pk.y, "#c9a6ff");
+      else if (pk.kind === "shop" || pk.kind === "chest")
         pointAt(pk.x, pk.y, pk.kind === "chest" && !pk.reward ? "#6fd3ff" : "#ffd76a");
       else if (pk.kind === "magnet")
         pointAt(pk.x, pk.y, "#9fe08a");
@@ -18832,6 +19360,16 @@ Error generating stack: ` + x.message + `
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
     };
+    // Red lightning, now and then, once the Everstorm has come.
+    if (g.storm > 0 && !calmMotion) {
+      const flash = g.t % (13 - g.storm * 2);
+      if (flash < 0.22) {
+        ctx.fillStyle = "#ff5a6a";
+        ctx.globalAlpha = 0.13 * (1 - flash / 0.22);
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalAlpha = 1;
+      }
+    }
     if (g.hurtT > 0)
       hurtVignette(0.35, 0.45 * (g.hurtT / 0.35));
     if (g.hp / g.maxHp < 0.28 && !g.over) {
@@ -18862,6 +19400,554 @@ Error generating stack: ` + x.message + `
     }
     return notes.sort((a, b) => Number(b.owned) - Number(a.owned));
   }
+  // ---------- journey: oaths, bargains, glyphs, spren and arenas in a run ----------
+  var hasArt = (g, id) => g.artifacts.includes(id);
+  var withSpren = (g, id) => (g.spren[id] ?? 0) > g.t;
+  // How strong a skill's glyphs of one kind are, added up.
+  var glyphPower = (g, id, kind) => (g.glyphs[id] ?? []).filter((k) => k === kind).length * (1 + (g.order.id === "elsecallers" ? 0.4 : 0) + (hasArt(g, "ardents-brushpen") ? 0.6 : 0));
+  // Every number of an owned skill: its level, then glyphs, lead and size bonuses.
+  function refreshSkill(g, os) {
+    const id = os.def.id, ss = skillStats(os.def, os.lvl), lead = g.leads[id];
+    const size = g.stats.areaMul * (1 + 0.22 * glyphPower(g, id, "vast")) * (lead === "cohesion" ? 1.25 : 1);
+    ss.dmg *= 1 + 0.3 * glyphPower(g, id, "heavy");
+    ss.cd /= (1 + 0.25 * glyphPower(g, id, "quick")) * (lead === "tension" ? 1.2 : 1);
+    // A disc's reach is its flight time, so only its width grows.
+    if (os.def.kind !== "boomerang")
+      ss.radius *= size;
+    ss.size = size;
+    os.ss = ss;
+  }
+  // What lasts between runs, the Order's ideals and the bargains, as stats.
+  function journeyStats(g, st) {
+    for (const t of TOWER)
+      if (t.mods && g.tower[t.id])
+        applyMods(st, t.mods, g.tower[t.id]);
+    for (const id of g.gifts)
+      applyMods(st, OATHS[id].mods);
+    if (g.ideals > 0)
+      applyMods(st, { dmg: 0.05, maxHp: 10 });
+    for (const id of g.bargains) {
+      const b = bargainById(id);
+      if (b.mods)
+        applyMods(st, b.mods);
+    }
+    const has = (id) => bargained(g, id);
+    if (g.order.id === "bondsmiths")
+      st.comboMul *= 1.2;
+    if (g.order.id === "skybreakers")
+      st.bigMul *= 1.3;
+    if (has("champion")) {
+      st.bigMul *= 1.8;
+      st.smallMul *= 0.8;
+    }
+    if (has("unity")) {
+      st.comboMul *= 1.7;
+      st.singleMul *= 0.6;
+    }
+    if (has("alone")) {
+      st.singleMul *= 1.7;
+      st.comboMul *= 0.65;
+    }
+    if (has("diagram")) {
+      st.critMul += 1;
+      st.plainMul *= 0.8;
+    }
+    if (has("narrow"))
+      st.areaMul *= 0.75;
+    if (has("revel"))
+      st.areaMul *= 1.4;
+    if (has("stoneform"))
+      st.takeMul *= 0.65;
+    if (has("voidwind"))
+      st.takeMul *= 1.25;
+    if (has("hunger"))
+      st.regen = 0;
+    if (has("borrowed"))
+      st.dmgMul *= 1 + 0.08 * borrowedMinutes(g);
+    if (hasArt(g, "gavilar-sphere"))
+      st.dmgMul *= 1 + 0.15 * g.bargains.length;
+  }
+  var borrowedMinutes = (g) => Math.max(0, Math.floor((g.clock - g.borrowedAt) / 60));
+  function journeyMaxHp(g, hp) {
+    if (bargained(g, "wrath"))
+      hp *= 0.7;
+    if (bargained(g, "borrowed"))
+      hp = Math.max(Math.min(40, hp), hp - 5 * borrowedMinutes(g));
+    return Math.round(hp);
+  }
+  // Bonuses that come and go from moment to moment.
+  function updateMood(g, dt) {
+    g.stillFor = g.moving ? 0 : g.stillFor + dt;
+    g.walkFor = g.moving ? g.walkFor + dt : 0;
+    const id = g.order.id, rooted = g.stillFor > 1;
+    g.moodDmg = (id === "edgedancers" ? 1 + Math.min(0.25, g.walkFor * 0.08) : 1) * (id === "stonewards" && rooted ? 1.3 : 1) * (hasArt(g, "kalak-road") ? 1 + Math.min(0.3, g.walkFor * 0.1) : 1) * (hasArt(g, "broam-purse") ? 1 + Math.min(0.35, g.currency / 3000) : 1) * (hasArt(g, "dying-lamp") && g.hp < g.maxHp * 0.4 ? 1.4 : 1);
+    g.moodHaste = (id === "windrunners" && g.moving ? 1.15 : 1) * (hasArt(g, "talenel-vigil") && rooted ? 1.4 : 1) * (withSpren(g, "flamespren") ? 2 : 1);
+    if (bargained(g, "borrowed") && borrowedMinutes(g) !== g.borrowedSeen) {
+      g.borrowedSeen = borrowedMinutes(g);
+      computeStats(g);
+    }
+  }
+  // Called after a hit lands. A lead's own hits never set off leads again.
+  function leadHit(g, e, raw, lead, opts) {
+    const small = !e.boss && !e.elite, luck = Math.random();
+    if (lead === "adhesion" && small && luck < 0.14)
+      e.stunT = Math.max(e.stunT, 1.1);
+    else if (lead === "gravitation" && opts.dirX !== undefined) {
+      const k = 170 * g.stats.knockMul / (e.boss ? 14 : e.elite ? 5 : 1);
+      e.vx += opts.dirX * k;
+      e.vy += opts.dirY * k;
+    } else if (lead === "division" && !(e.burnT > 1)) {
+      e.burnT = 3;
+      e.burnTick = 0.5;
+      e.burnDmg = raw * 0.12;
+      e.burnKey = opts.src;
+    } else if (lead === "abrasion") {
+      e.slowF = Math.max(e.slowF, 0.45);
+      e.slowT = 1.4;
+    } else if (lead === "transportation" && luck < 0.22) {
+      const o = nearestEnemy(g, e.x, e.y, 170, new Set([e]));
+      if (o) {
+        if (g.chains.length < 24)
+          g.chains.push({ pts: [{ x: e.x, y: e.y }, { x: o.x, y: o.y }], life: 0.2, color: LEAD_COLORS.transportation });
+        damageEnemy(g, o, raw * 0.5, { ...opts, knock: 0, echo: true });
+      }
+    }
+  }
+  function onSlain(g, e, key) {
+    if (g.leads[key] === "progression" && ++g.healKills % 12 === 0)
+      g.hp = Math.min(g.maxHp, g.hp + 1);
+    if (bargained(g, "hunger") && g.kills % 4 === 0)
+      g.hp = Math.min(g.maxHp, g.hp + 1);
+    if (g.famCounts.voidlight >= 4 && g.kills % 60 === 0) {
+      for (const os of g.skills)
+        os.cdT = 0;
+      burst(g, g.px, g.py, "#d49cf0", 14, 240);
+    }
+    const chance = (g.famCounts.oathpact >= 4 ? 0.12 : 0) + (g.order.id === "dustbringers" ? 0.1 : 0);
+    if (key !== "ash" && g.later.length < 24 && Math.random() < chance)
+      g.later.push({ t: 0.08, x: e.x, y: e.y });
+    if (e.elite && Math.random() < 0.5)
+      dropSpren(g, e.x - 34, e.y - 20);
+  }
+  function burstAsh(g, x, y) {
+    const R = 82;
+    g.rings.push({ x, y, r: 8, maxR: R, life: 0.32, maxLife: 0.32, color: "#ff8a4d", width: 8 });
+    for (const e of enemiesInRange(g, x, y, R + 40))
+      if (dist2(x, y, e.x, e.y) < (R + e.r) ** 2)
+        damageEnemy(g, e, 24 * Math.pow(hpScale(g), 0.8), { element: "division", src: "ash", color: "#ff8a4d" });
+  }
+  // ---------- spren, trails and chrysalises: reasons to cross the map ----------
+  function dropSpren(g, x, y) {
+    if (g.pickups.filter((pk) => pk.kind === "spren").length > 4)
+      return;
+    const ids = Object.keys(SPREN);
+    g.pickups.push({ x, y, kind: "spren", spren: ids[Math.floor(Math.random() * ids.length)], until: g.t + 40 });
+  }
+  function takeSpren(g, id) {
+    const s = SPREN[id];
+    const time = s.time * (1 + (g.order.id === "willshapers" ? 0.5 : 0) + (hasArt(g, "captured-spren") ? 0.6 : 0));
+    g.spren[id] = g.t + time;
+    if (id === "coldspren")
+      for (const e of g.enemies)
+        if (!e.boss && Math.abs(e.x - g.px) < g.viewW / 2 + 40 && Math.abs(e.y - g.py) < g.viewH / 2 + 40)
+          e.stunT = e.coldT = Math.max(e.stunT, e.elite ? time / 2 : time);
+    announce(g, `${s.name}!`, s.text, 1.8);
+    g.rings.push({ x: g.px, y: g.py, r: 10, maxR: 190, life: 0.4, maxLife: 0.4, color: s.color, width: 6 });
+    burst(g, g.px, g.py, s.color, 24, 260);
+  }
+  function dropSphere(g, x, y, val) {
+    const gem = gemPool.pop() ?? { x: 0, y: 0, vx: 0, vy: 0, val: 0 };
+    gem.x = x;
+    gem.y = y;
+    gem.vx = gem.vy = 0;
+    gem.val = val;
+    g.gems.push(gem);
+  }
+  // A winding line of spheres that leads to a spren or a bigger sphere.
+  function layTrail(g) {
+    let a = spawnAngle(g, 1);
+    const R = Math.hypot(g.viewW, g.viewH) / 2 * 0.7, bend = rand(-0.28, 0.28), worth = 1 + Math.floor(g.clock / 180);
+    let x = g.px + Math.cos(a) * R, y = g.py + Math.sin(a) * R;
+    for (let i = 0;i < 9; i++) {
+      dropSphere(g, x, y, worth);
+      a += bend;
+      x += Math.cos(a) * 38;
+      y += Math.sin(a) * 38;
+    }
+    if (Math.random() < (g.order.id === "willshapers" ? 0.8 : 0.4))
+      dropSpren(g, x, y);
+    else
+      dropSphere(g, x, y, worth * 6);
+  }
+  function explore(g, dt) {
+    g.trailT -= dt;
+    if (g.trailT <= 0) {
+      g.trailT = rand(17, 25);
+      if (g.gems.length < 200)
+        layTrail(g);
+    }
+    g.chrysT -= dt;
+    if (g.chrysT <= 0) {
+      g.chrysT = 110 / (g.order.id === "elsecallers" ? 1.4 : 1);
+      if (!g.pickups.some((pk) => pk.kind === "chrysalis")) {
+        const at = spawnPoint(g, spawnAngle(g, 1), rand(90, 240));
+        g.pickups.push({ x: at.x, y: at.y, kind: "chrysalis" });
+        announce(g, "A chrysalis is near", "Follow the arrow", 2);
+      }
+    }
+  }
+  // Cutting one open wakes what was sleeping around it.
+  function openChrysalis(g, x, y) {
+    g.pendingCaches += 1;
+    const n = Math.min(24, 9 + Math.floor(g.clock / 40));
+    for (let i = 0;i < n; i++) {
+      const a = i / n * Math.PI * 2;
+      const mob = spawnEnemy(g, false, undefined, "small", x + Math.cos(a) * 260, y + Math.sin(a) * 260);
+      if (mob)
+        mob.stunT = 0.5;
+    }
+  }
+  // ---------- boss arenas and the Everstorm ----------
+  function penIn(g, o, r) {
+    const A = g.arena, dx = o.x - A.x, dy = o.y - A.y, d = Math.hypot(dx, dy), m = A.r - r;
+    if (d <= m)
+      return;
+    o.x = A.x + dx / d * m;
+    o.y = A.y + dy / d * m;
+  }
+  function updateArena(g) {
+    const boss = g.enemies.find((e) => e.boss && e.hp > 0);
+    if (!boss) {
+      g.arena = null;
+      return;
+    }
+    penIn(g, boss, boss.r * 0.8);
+    const me = { x: g.px, y: g.py };
+    penIn(g, me, 20);
+    g.px = me.x;
+    g.py = me.y;
+  }
+  function arenaStone(color) {
+    return fxSprite(`arena|${color}`, 64, 92, (c) => {
+      c.translate(0, 30);
+      c.beginPath();
+      c.ellipse(0, 8, 27, 8, 0, 0, Math.PI * 2);
+      c.fillStyle = "#0007";
+      c.fill();
+      fxPath(c, [[-19, 8], [-22, -30], [-10, -62], [6, -68], [18, -44], [21, 8]], "#3b4650");
+      fxPath(c, [[-19, 8], [-22, -30], [-10, -62], [6, -68], [-2, -34], [0, 8]], "#5d6b76");
+      fxPath(c, [[-19, 8], [-20, -8], [20, -4], [21, 8]], "#00000038");
+      c.shadowColor = color;
+      c.shadowBlur = 14;
+      fxLine(c, [[-6, -46], [4, -34], [-6, -22], [4, -10]], color, 5);
+      c.shadowBlur = 0;
+      fxLine(c, [[-6, -46], [4, -34], [-6, -22], [4, -10]], "#ffffffc0", 1.8);
+    });
+  }
+  // Standing stones and a stormwall. front draws only the near half, over the fight.
+  function drawArena(ctx, g, sx, sy, w, h, front) {
+    const A = g.arena, cx = sx(A.x), cy = sy(A.y), grow = clamp((g.t - A.born) / 0.5, 0, 1);
+    if (!front) {
+      ctx.beginPath();
+      ctx.rect(0, 0, w, h);
+      ctx.arc(cx, cy, A.r + 6, 0, Math.PI * 2, true);
+      ctx.fillStyle = "#0a0a16";
+      ctx.globalAlpha = 0.5 * grow;
+      ctx.fill();
+      ctx.lineCap = "round";
+      for (const [k, spin, width, alpha] of [[8, 0.5, 5, 0.55], [22, -0.32, 9, 0.3], [40, 0.22, 14, 0.16]]) {
+        ctx.beginPath();
+        for (let i = 0;i < 7; i++) {
+          const a = g.t * spin + i / 7 * Math.PI * 2;
+          ctx.moveTo(cx + Math.cos(a) * (A.r + k), cy + Math.sin(a) * (A.r + k));
+          ctx.arc(cx, cy, A.r + k, a, a + 0.62);
+        }
+        ctx.strokeStyle = A.color;
+        ctx.globalAlpha = alpha * grow;
+        ctx.lineWidth = width;
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+    const n = 26, stone = arenaStone(A.color);
+    for (let i = 0;i < n; i++) {
+      const a = i / n * Math.PI * 2;
+      if (Math.sin(a) > 0 !== front)
+        continue;
+      const x = cx + Math.cos(a) * (A.r + 14), y = cy + Math.sin(a) * (A.r + 14);
+      if (x < -40 || x > w + 40 || y < -20 || y > h + 90)
+        continue;
+      const hh = 92 * grow;
+      ctx.drawImage(stone, x - 32, y + 16 - hh, 64, hh);
+    }
+  }
+  // One see-through tile per step of the storm: scars, glowing cracks, crystals.
+  var stormTiles = [];
+  function stormTile(level) {
+    if (stormTiles[level])
+      return stormTiles[level];
+    const N = GROUND_TILE, tile = document.createElement("canvas");
+    tile.width = tile.height = N;
+    const c = tile.getContext("2d");
+    c.lineCap = c.lineJoin = "round";
+    let seed = 97 + level * 811;
+    const R = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const wrap = (reach, draw) => {
+      const x = R() * N, y = R() * N, keep = seed;
+      for (const dx of [-N, 0, N])
+        for (const dy of [-N, 0, N])
+          if (x + dx > -reach && x + dx < N + reach && y + dy > -reach && y + dy < N + reach) {
+            seed = keep;
+            c.save();
+            c.translate(x + dx, y + dy);
+            draw();
+            c.restore();
+          }
+    };
+    for (let i = 0;i < 5; i++)
+      wrap(150, () => {
+        const r = 34 + R() * 34, a = R() * 6;
+        for (const [k, col] of [[1.25, "#2c0f3a55"], [1.08, "#45184f"], [0.92, "#190a24"]]) {
+          c.beginPath();
+          for (let j = 0;j <= 28; j++) {
+            const b = j * Math.PI / 14, q = r * k * (1 + 0.16 * Math.sin(b * 3 + a) + 0.08 * Math.sin(b * 5 - a));
+            c.lineTo(Math.cos(b) * q * 1.5, Math.sin(b) * q * 0.75);
+          }
+          c.fillStyle = col;
+          c.fill();
+        }
+      });
+    for (let i = 0;i < 6; i++)
+      wrap(260, () => {
+        const lines = [];
+        const walk = (x, y, a, left, w) => {
+          const p = [[x, y]];
+          for (let j = 0;j < left; j++) {
+            a += (R() - 0.5) * 1.2;
+            x += Math.cos(a) * 20;
+            y += Math.sin(a) * 15;
+            p.push([x, y]);
+            if (w > 2 && R() < 0.3)
+              walk(x, y, a + (R() < 0.5 ? -1 : 1), Math.ceil((left - j) * 0.5), w * 0.6);
+          }
+          lines.push([p, w]);
+        };
+        walk(0, 0, R() * 6.28, 6 + Math.floor(R() * 5), 4);
+        for (const [col, more] of [["#ff4d5e22", 14], ["#16071c", 5], ["#e83a4e", 0], ["#ffc0b0", -2.6]])
+          for (const [p, w] of lines) {
+            c.strokeStyle = col;
+            c.lineWidth = Math.max(0.8, w + more);
+            c.beginPath();
+            p.forEach(([x, y], j) => j ? c.lineTo(x, y) : c.moveTo(x, y));
+            c.stroke();
+          }
+      });
+    for (let i = 0;i < 5; i++)
+      wrap(80, () => {
+        const h = 30 + R() * 24;
+        c.beginPath();
+        c.ellipse(0, 3, 28, 9, 0, 0, Math.PI * 2);
+        c.fillStyle = "#0a041299";
+        c.fill();
+        for (const [x, a, k] of [[-13, -0.5, 0.7], [13, 0.45, 0.75], [-3, -0.15, 1]]) {
+          c.save();
+          c.translate(x, 2);
+          c.rotate(a);
+          fxPath(c, [[-8, 0], [-6, -h * k * 0.7], [0, -h * k], [7, -h * k * 0.6], [8, 0]], "#5a2350");
+          fxPath(c, [[-8, 0], [-6, -h * k * 0.7], [0, -h * k], [-1, 0]], "#a03a62");
+          c.restore();
+        }
+      });
+    return stormTiles[level] = tile;
+  }
+  // Lays the storm over ground that is already painted, one step at a time.
+  function paintStorm(tctx, camX, camY, w, h, from, to) {
+    const N = GROUND_TILE;
+    for (let level = from + 1;level <= to; level++) {
+      tctx.save();
+      tctx.globalCompositeOperation = "color";
+      tctx.globalAlpha = 0.34;
+      tctx.fillStyle = "#6a2560";
+      tctx.fillRect(0, 0, w, h);
+      tctx.globalCompositeOperation = "multiply";
+      tctx.globalAlpha = 0.3;
+      tctx.fillStyle = "#6a4a80";
+      tctx.fillRect(0, 0, w, h);
+      tctx.restore();
+      const tile = stormTile(level);
+      for (let ty = Math.floor(camY / N);ty * N < camY + h; ty++)
+        for (let tx = Math.floor(camX / N);tx * N < camX + w; tx++)
+          tctx.drawImage(tile, tx * N - camX, ty * N - camY);
+    }
+  }
+  // ---------- cards ----------
+  function glyphCard(g) {
+    const blank = g.skills.filter((os) => !(g.glyphs[os.def.id] ?? []).length && (os.def.fused || os.lvl >= 3));
+    if (!blank.length || g.level < 6)
+      return null;
+    const os = blank[Math.floor(Math.random() * blank.length)];
+    // An aura or ring that only orbits has no use for some glyphs, but all four work on every kind.
+    const kinds = Object.keys(GLYPHS), k = kinds[Math.floor(Math.random() * kinds.length)], G = GLYPHS[k];
+    return { kind: "glyph", id: k, skill: os.def.id, title: `${G.name} glyph`, desc: `Paint it on ${os.def.name}. ${G.text}`, icon: "✎", color: G.color, tag: "GLYPH" };
+  }
+  function bargainCard(g) {
+    const single = g.skills.some((os) => !os.def.fused);
+    const pool = BARGAINS.filter((b) => !g.bargains.includes(b.id) && (!b.late || g.bossCount >= 2) && (b.id !== "unity" && b.id !== "alone" || single));
+    const b = pool[Math.floor(Math.random() * pool.length)];
+    return b ? { kind: "bargain", id: b.id, title: b.name, desc: "", gain: b.gain, pay: b.pay, icon: "✖", color: "#ff7a6b", tag: "ODIUM'S BARGAIN" } : null;
+  }
+  function leadCards(g) {
+    return leadsFor(g.leadFor).map((s) => ({ kind: "lead", id: s, title: `${SURGE_LABEL[s]} leads`, desc: LEADS[s], icon: "◆", color: LEAD_COLORS[s], tag: "SURGE" }));
+  }
+  function takeBargain(g, id) {
+    g.bargains.push(id);
+    if (id === "borrowed") {
+      g.borrowedAt = g.clock;
+      g.borrowedSeen = 0;
+    }
+    computeStats(g);
+    announce(g, bargainById(id).name, "Odium keeps his bargains", 2.2);
+    burst(g, g.px, g.py, "#ff4d5e", 36, 300);
+  }
+  var liftPrice = (g) => Math.round(12 * (1 + 0.4 * (g.shopCount - 1))) * 10;
+  function liftBargain(g) {
+    g.bargains.pop();
+    computeStats(g);
+  }
+  var freeRolls = (g) => (g.freshRoll && (g.order.id === "truthwatchers" || g.famCounts.wits >= 2) ? 1 : 0) + g.rolls;
+  var rollPrice = (g) => 20 + 10 * g.rolled;
+  // Pays for one reroll. False if there is nothing to pay with.
+  function payRoll(g) {
+    if (freeRolls(g) > g.rolls)
+      g.freshRoll = false;
+    else if (g.rolls > 0)
+      g.rolls -= 1;
+    else if (g.currency >= rollPrice(g)) {
+      g.currency -= rollPrice(g);
+      g.rolled += 1;
+    } else
+      return false;
+    return true;
+  }
+  // ---------- music ----------
+  // moon plays on the maps and fire for the big bosses. Each has four files, from
+  // clean to fully corrupted, that line up. Every file has PAD seconds of extra
+  // sound on both sides so it loops without a gap.
+  var music = (() => {
+    const TUNES = { moon: 60 / 126 * 256, fire: 60 / 140 * 128 }, PAD = 0.5, KEY = "stormlight-survival-music";
+    let volume = 60;
+    try {
+      const v = window.localStorage.getItem(KEY);
+      if (v !== null && v >= 0 && v <= 100)
+        volume = +v;
+    } catch {}
+    let audio = null, master = null, moonFrom = 0, before = volume || 60;
+    const sounds = {}, playing = {};
+    const scene = { g: null, phase: "menu" };
+    const fetchTune = (name) => {
+      const s = sounds[name];
+      if (s && !(s.failed && audio.currentTime > s.failed))
+        return;
+      const mine = sounds[name] = {};
+      fetch(`audio/${name}.mp3`).then((r) => {
+        if (!r.ok)
+          throw Error(String(r.status));
+        return r.arrayBuffer();
+      }).then((b) => audio.decodeAudioData(b)).then((b) => {
+        mine.buffer = b;
+      }).catch(() => {
+        mine.failed = audio.currentTime + 20;
+      });
+    };
+    const fadeTo = (p, v, time) => {
+      if (p.to === v)
+        return;
+      p.to = v;
+      p.since = audio.currentTime;
+      p.gain.gain.cancelScheduledValues(p.since);
+      p.gain.gain.setTargetAtTime(v, p.since, time / 3);
+    };
+    const startTune = (name) => {
+      const key = name.split("-")[0], src = audio.createBufferSource(), gain = audio.createGain(), at = audio.currentTime + 0.05;
+      Object.assign(src, { buffer: sounds[name].buffer, loop: true, loopStart: PAD, loopEnd: PAD + TUNES[key] });
+      gain.gain.value = 0;
+      src.connect(gain).connect(master);
+      if (key === "moon" && !Object.keys(playing).some((n) => n.startsWith("moon")))
+        moonFrom = at;
+      src.start(at, PAD + (key === "moon" ? Math.max(0, at - moonFrom) % TUNES.moon : 0));
+      playing[name] = { src, gain, to: 0, since: at };
+    };
+    // Looks at the run a few times a second and moves the music towards what fits.
+    const conduct = () => {
+      if (!audio)
+        return;
+      const g = scene.g, on = volume > 0 && !!g && !g.over && scene.phase !== "menu" && scene.phase !== "over";
+      const step = `-${(g?.storm ?? 0) + 1}`, boss = g?.enemies.find((e) => e.boss && e.hp > 0), big = boss?.tier === "big";
+      const map = `moon${step}`, fight = `fire${step}`, now = on ? big ? fight : map : null;
+      const soon = on && !boss && g.bossT < 45 && upcomingBoss(g).tier === "big";
+      if (on) {
+        fetchTune(map);
+        if (big || soon)
+          fetchTune(fight);
+      }
+      if (!now)
+        for (const n in playing)
+          fadeTo(playing[n], 0, 1.5);
+      else if (sounds[now]?.buffer) {
+        if (!playing[now])
+          startTune(now);
+        for (const n in playing)
+          fadeTo(playing[n], n === now ? 1 : 0, big ? 1 : 3);
+      }
+      for (const n in playing)
+        if (!playing[n].to && audio.currentTime - playing[n].since > 5 && !(on && n === map)) {
+          playing[n].src.stop();
+          playing[n].gain.disconnect();
+          delete playing[n];
+        }
+      // Decoded music is large, so keep only what is needed.
+      for (const n in sounds)
+        if (sounds[n].buffer && !playing[n] && n !== map && !(n === fight && (big || soon)))
+          delete sounds[n];
+      master.gain.setTargetAtTime((volume / 100) ** 2 * (scene.phase === "paused" ? 0.45 : 1), audio.currentTime, 0.15);
+    };
+    // Browsers only allow sound after a tap or a key press.
+    const wake = () => {
+      if (!volume || document.hidden)
+        return;
+      if (!audio) {
+        const A = window.AudioContext || window.webkitAudioContext;
+        if (!A)
+          return;
+        audio = new A({ sampleRate: 44100, latencyHint: "playback" });
+        master = audio.createGain();
+        master.gain.value = 0;
+        master.connect(audio.destination);
+      }
+      if (audio.state !== "running")
+        audio.resume().catch(() => {});
+    };
+    const setVolume = (v) => {
+      volume = v;
+      if (v)
+        before = v;
+      try {
+        window.localStorage.setItem(KEY, String(v));
+      } catch {}
+      wake();
+      conduct();
+    };
+    for (const t of ["pointerup", "click", "keydown"])
+      window.addEventListener(t, wake);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden)
+        audio?.suspend();
+      else if (audio)
+        wake();
+    });
+    window.setInterval(conduct, 200);
+    return { scene, setVolume, toggle: () => setVolume(volume ? 0 : before), volume: () => volume, playing, state: () => audio?.state };
+  })();
   var emptyHud = {
     hp: 100,
     maxHp: 100,
@@ -18884,7 +19970,9 @@ Error generating stack: ` + x.message + `
     skills: [],
     artifacts: [],
     dawnshardIn: -1,
-    mapName: ""
+    mapName: "",
+    sub: "",
+    spren: []
   };
   var RECORDS_KEY = "stormlight-survival-records";
   function loadRunRecords() {
@@ -18915,12 +20003,13 @@ Error generating stack: ` + x.message + `
     const rows = [
       ["Health", `${Math.ceil(g.hp)} of ${g.maxHp}`],
       ["Health regen", `${s.regen.toFixed(1)}/s`],
-      ["Damage reduction", pct(s.dr)],
+      ["Damage reduction", pct(1 - (1 - s.dr) * s.takeMul)],
       ["Dodge", pct(s.dodge)],
       ["Damage", more(s.dmgMul * g.order.dmgMul)],
       ["Critical chance", pct(s.crit)],
-      ["Critical damage", "200%"],
+      ["Critical damage", pct(s.critMul)],
       ["Casting speed", more(1 / s.cdMul)],
+      ["Skill size", more(s.areaMul)],
       ["Move speed", more(s.speedMul)],
       ["Knockback", more(s.knockMul)],
       ["Pickup radius", more(s.magnetMul)],
@@ -18956,6 +20045,97 @@ Error generating stack: ` + x.message + `
   }
   // The display face is blackletter, which is unreadable in capitals.
   var properCase = (s) => s.toLowerCase().replace(/(^|[\s—-])(\S)/g, (_, a, b) => a + b.toUpperCase());
+  // ---------- screens for what came over from Cursewake ----------
+  var el = import_react.createElement;
+  var GEM_RED = "#ff9a8a";
+  function VectorIcon({ name, color, size = 40 }) {
+    return el("svg", { viewBox: "0 0 50 50", width: size, height: size, "aria-hidden": "true", fill: color, style: { color, flexShrink: 0, display: "block" }, dangerouslySetInnerHTML: { __html: SVG_ICONS[name] } });
+  }
+  function MusicControl() {
+    const [v, setV] = import_react.useState(music.volume());
+    const put = (n) => {
+      music.setVolume(n);
+      setV(n);
+    };
+    return el("div", { className: "comic-card mt-4 flex items-center gap-3 rounded-2xl card p-3", style: { flexWrap: "wrap" } },
+      el("button", { type: "button", "aria-pressed": v > 0, className: "comic-btn bg-[#274035] px-3 py-1.5 text-sm font-bold text-[var(--text)]", onClick: () => {
+        music.toggle();
+        setV(music.volume());
+      } }, v > 0 ? "Music on" : "Music off"),
+      el("input", { type: "range", min: 0, max: 100, step: 5, value: v, "aria-label": "Music volume", style: { flex: "1 1 120px", minWidth: 0, height: 32, accentColor: "#ffd76a" }, onChange: (e) => put(+e.target.value) }));
+  }
+  function IdealLine({ id }) {
+    const n = idealsOf(id), next = IDEALS[n];
+    return el("p", { className: "mt-1.5 text-sm leading-snug text-white/90" },
+      el("strong", { className: "text-[#ffd76a]" }, n ? IDEALS[n - 1].name : "First Ideal"), ". ",
+      next ? `Beat ${next.need === 1 ? "a boss" : `${next.need} bosses`} in one run to speak the ${next.name}: ${next.reward(id)}.` : `Every Order has your gift: ${OATHS[id].gift}.`);
+  }
+  function TowerScreen({ back }) {
+    const [, tick] = import_react.useState(0);
+    const again = () => tick((n) => n + 1);
+    return el(import_react.Fragment, null,
+      el("div", { className: "flex items-center gap-3 pb-4 pt-6" }, back, el("h1", { className: "font-display text-5xl leading-none" }, "The Tower")),
+      el("p", { className: "text-sm text-[var(--dim)]" }, "Every run earns gemhearts, win or lose: more for lasting longer, slaying more and beating bosses. Spend them here on upgrades that last. You can take them all back at any time."),
+      el("p", { className: "mt-3 text-xl font-bold", style: { color: GEM_RED } }, `◆ ${oaths.gems} gemhearts`),
+      el("div", { className: "mt-3 grid gap-2.5 sm:grid-cols-2" }, TOWER.map((t) => {
+        const n = towerRank(t.id), full = n >= t.max, poor = oaths.gems < towerPrice(t.id);
+        return el("button", { key: t.id, type: "button", disabled: full || poor, className: "comic-btn card flex items-center gap-3 p-3 text-left disabled:opacity-55", style: { "--c": GEM_RED }, onClick: () => {
+          buyTower(t.id);
+          again();
+        } },
+          el(VectorIcon, { name: t.icon, color: "#ffc09a" }),
+          el("span", { className: "min-w-0 flex-1" },
+            el("span", { className: "font-display block text-2xl leading-tight" }, t.name),
+            el("span", { className: "block text-sm text-[var(--dim)]" }, `${t.text}. ${n} of ${t.max}`)),
+          el("strong", { className: "shrink-0", style: { color: GEM_RED } }, full ? "Full" : `◆ ${towerPrice(t.id)}`));
+      })),
+      el("button", { type: "button", disabled: !towerSpent(), className: "comic-btn mt-4 w-full bg-[var(--surface)] px-4 py-2.5 text-base font-bold text-[var(--text)] disabled:opacity-50", onClick: () => {
+        refundTower();
+        again();
+      } }, "Take every gemheart back"));
+  }
+  function BargainList({ ids }) {
+    return el("ul", { className: "mt-1.5 space-y-2.5" }, ids.map((id) => {
+      const b = bargainById(id);
+      return el("li", { key: id, className: "flex items-start gap-3" },
+        el(VectorIcon, { name: b.icon, color: "#ff7a6b", size: 32 }),
+        el("div", { className: "min-w-0 text-sm leading-snug" },
+          el("p", { className: "text-base font-bold leading-tight" }, b.name),
+          el("p", { className: "text-[#9fe08a]" }, b.gain),
+          el("p", { className: "text-[#ff8a7a]" }, b.pay)));
+    }));
+  }
+  function DamageList({ g }) {
+    const names = { burst: ["Level-up burst", "#f3ecd9"], ash: ["Ash bursts", "#ff8a4d"], other: ["Sets and pickups", "#ffd76a"] };
+    const rows = Object.entries(g.dealt).filter(([, v]) => v >= 1).sort((a, b) => b[1] - a[1]);
+    if (!rows.length)
+      return null;
+    return el("div", { className: "comic-card mt-3 rounded-2xl card p-4 text-left" },
+      el("h3", { className: "font-display text-2xl" }, "Damage by skill"),
+      rows.map(([k, v]) => {
+        const def = skillById(k), [name, color] = def ? [def.name, def.color] : names[k];
+        return el("div", { key: k, className: "text-sm", style: { marginTop: 6 } },
+          el("div", { className: "flex justify-between gap-2" }, el("strong", null, name), el("span", null, Math.round(v).toLocaleString())),
+          el("div", { style: { height: 6, borderRadius: 3, background: color, width: `${Math.max(2, v / rows[0][1] * 100)}%` } }));
+      }));
+  }
+  var CHOOSING = ["levelup", "chest", "skillchest", "chrysalis", "lead"];
+  function dealCards(g, kind) {
+    if (kind === "lead")
+      return leadCards(g);
+    if (kind === "chrysalis")
+      return artifactChoices(g);
+    if (kind === "chest")
+      return [...artifactChoices(g), bargainCard(g)].filter(Boolean);
+    return levelChoices(g, kind === "skillchest");
+  }
+  var artIcon = (a) => ICON_OF[a.id] ? el(VectorIcon, { name: ICON_OF[a.id], color: a.color, size: "1.4em" }) : a.icon;
+  var mapChoice = "";
+  try {
+    mapChoice = window.localStorage.getItem("stormlight-survival-map") ?? "";
+    if (!oaths.beaten && loadRunRecords().some((r) => r.victory))
+      oaths.beaten = true;
+  } catch {}
   function App() {
     const [recordsData, setRecordsData] = import_react.useState(() => summarizeRecords(loadRunRecords()));
     const recordRun = import_react.useCallback((args) => {
@@ -18980,6 +20160,14 @@ Error generating stack: ` + x.message + `
     const qualityRef = import_react.useRef(1);
     const [selectedOrder, setSelectedOrder] = import_react.useState("windrunners");
     const [mode, setMode] = import_react.useState("standard");
+    const [mapPick, setMapPick] = import_react.useState(mapChoice);
+    const pickMap = (id) => {
+      mapChoice = id;
+      setMapPick(id);
+      try {
+        window.localStorage.setItem("stormlight-survival-map", id);
+      } catch {}
+    };
     const [choices, setChoices] = import_react.useState([]);
     const [, setShopTick] = import_react.useState(0);
     const [showCombos, setShowCombosState] = import_react.useState(false);
@@ -19029,6 +20217,8 @@ Error generating stack: ` + x.message + `
     recordRef.current = recordRun;
     const setPhaseBoth = import_react.useCallback((p) => {
       phaseRef.current = p;
+      music.scene.phase = p;
+      music.scene.g = gameRef.current;
       setPhase(p);
     }, []);
     const syncHud = import_react.useCallback(() => {
@@ -19063,7 +20253,9 @@ Error generating stack: ` + x.message + `
           return { id, icon: a?.icon ?? "◆", color: a?.color ?? "#fff", name: a?.name ?? id, rarity: a?.rarity ?? "common" };
         }),
         dawnshardIn: g.famCounts.dawnshards >= 6 ? Math.ceil(g.dawnshardT) : -1,
-        mapName: g.map.name
+        mapName: g.map.name,
+        sub: g.bannerT > 0 && g.subFor === g.banner ? g.sub : "",
+        spren: Object.keys(SPREN).filter((id) => withSpren(g, id)).map((id) => ({ id, name: SPREN[id].name, color: SPREN[id].color, left: Math.ceil(g.spren[id] - g.t) }))
       });
     }, []);
     const openChoices = import_react.useCallback((kind) => {
@@ -19071,7 +20263,9 @@ Error generating stack: ` + x.message + `
       if (!g)
         return;
       setShowCombos(false);
-      choicesRef.current = kind === "chest" ? artifactChoices(g) : levelChoices(g, kind === "skillchest");
+      g.freshRoll = true;
+      g.second = false;
+      choicesRef.current = dealCards(g, kind);
       setChoices(choicesRef.current);
       setPhaseBoth(kind);
       syncHud();
@@ -19079,7 +20273,7 @@ Error generating stack: ` + x.message + `
     const startRun = import_react.useCallback((orderId, m) => {
       const order = orderById(orderId) ?? ORDERS[0];
       setSelectedOrder(order.id);
-      const g = createGame(order, m);
+      const g = createGame(order, m, mapChoice);
       g.fxScale = fxScaleFor(qualityRef.current);
       g.banner = g.map.name.toUpperCase();
       g.bannerT = 2.6;
@@ -19096,15 +20290,23 @@ Error generating stack: ` + x.message + `
         g.pendingChests = Math.max(0, g.pendingChests - 1);
       else if (kind === "skillchest")
         g.pendingSkillChests = Math.max(0, g.pendingSkillChests - 1);
+      else if (kind === "chrysalis")
+        g.pendingCaches = Math.max(0, g.pendingCaches - 1);
+      else if (kind === "lead")
+        g.leadFor = null;
       else {
         g.pendingLevels = Math.max(0, g.pendingLevels - 1);
         g.levelCosts.shift();
       }
       // Level-ups and skill chests push the swarm back. Boss chests do not.
-      if (kind !== "chest")
+      if (kind === "levelup" || kind === "skillchest")
         g.burstDue = true;
-      if (g.pendingChests > 0)
+      if (g.leadFor)
+        openChoices("lead");
+      else if (g.pendingChests > 0)
         openChoices("chest");
+      else if (g.pendingCaches > 0)
+        openChoices("chrysalis");
       else if (g.pendingSkillChests > 0)
         openChoices("skillchest");
       else if (g.pendingLevels > 0)
@@ -19122,11 +20324,28 @@ Error generating stack: ` + x.message + `
       if (!g)
         return;
       const kind = phaseRef.current;
-      if (!["chest", "skillchest", "levelup"].includes(kind))
+      if (!CHOOSING.includes(kind))
         return;
+      // Ghostblood Contract: one more card from the same boss chest.
+      const again = kind === "chest" && !g.second && bargained(g, "ghostblood");
       applyChoice(g, c);
+      if (again) {
+        g.second = true;
+        choicesRef.current = choicesRef.current.filter((x) => x !== c);
+        setChoices(choicesRef.current);
+        syncHud();
+        return;
+      }
       closeChoice(g, kind);
-    }, [closeChoice]);
+    }, [closeChoice, syncHud]);
+    const rerollChoice = import_react.useCallback(() => {
+      const g = gameRef.current, kind = phaseRef.current;
+      if (!g || !CHOOSING.includes(kind) || kind === "lead" || g.second || !payRoll(g))
+        return;
+      choicesRef.current = dealCards(g, kind);
+      setChoices(choicesRef.current);
+      syncHud();
+    }, [syncHud]);
     const skipLevel = import_react.useCallback(() => {
       const g = gameRef.current;
       const kind = phaseRef.current;
@@ -19187,6 +20406,15 @@ Error generating stack: ` + x.message + `
       g.shopHealSold = true;
       g.hp = clamp(g.hp + g.maxHp * 0.5, 0, g.maxHp);
       floatText(g, g.px, g.py - 40, "+50% HP", "#69db7c", 18);
+      setShopTick((t) => t + 1);
+      syncHud();
+    }, [syncHud]);
+    const buyLift = import_react.useCallback(() => {
+      const g = gameRef.current;
+      if (!g || !g.bargains.length || g.currency < liftPrice(g))
+        return;
+      g.currency -= liftPrice(g);
+      liftBargain(g);
       setShopTick((t) => t + 1);
       syncHud();
     }, [syncHud]);
@@ -19320,9 +20548,10 @@ Error generating stack: ` + x.message + `
           if (g.over) {
             if (!g.recorded) {
               g.recorded = true;
+              payOut(g);
               recordRef.current({
                 hero: g.order.singular,
-                mode: g.mode,
+                mode: modeOf(g),
                 map: g.map.name,
                 timeSec: Math.floor(g.clock),
                 kills: g.kills,
@@ -19337,6 +20566,8 @@ Error generating stack: ` + x.message + `
             syncHud();
           } else if (g.pendingChests > 0) {
             openChoices("chest");
+          } else if (g.pendingCaches > 0) {
+            openChoices("chrysalis");
           } else if (g.pendingSkillChests > 0) {
             openChoices("skillchest");
           } else if (g.pendingLevels > 0) {
@@ -19405,13 +20636,15 @@ Error generating stack: ` + x.message + `
         if (combosRef.current)
           return;
         const choosing = phaseRef.current;
-        if ((choosing === "levelup" || choosing === "skillchest") && k === "4")
-          skipLevel();
-        else if (choosing === "levelup" || choosing === "skillchest" || choosing === "chest") {
-          const idx = ["1", "2", "3"].indexOf(k);
+        if (CHOOSING.includes(choosing)) {
+          const idx = ["1", "2", "3", "4", "5"].indexOf(k);
           const c = choicesRef.current[idx];
-          if (c)
+          if (k === "r")
+            rerollChoice();
+          else if (c)
             pickChoice(c);
+          else if (idx === choicesRef.current.length)
+            skipLevel();
         }
       };
       const up = (e) => keysRef.current.delete(e.key.toLowerCase());
@@ -19439,7 +20672,7 @@ Error generating stack: ` + x.message + `
         window.removeEventListener("blur", clearInput);
         document.removeEventListener("visibilitychange", onVisibility);
       };
-    }, [pickChoice, skipLevel, setPhaseBoth, syncHud, closeShop, buyArtifact, paintJoy]);
+    }, [pickChoice, rerollChoice, skipLevel, setPhaseBoth, syncHud, closeShop, buyArtifact, paintJoy]);
     const order = orderById(selectedOrder) ?? ORDERS[0];
     const sig = skillById(order.signature);
     const g = gameRef.current;
@@ -19604,10 +20837,13 @@ Error generating stack: ` + x.message + `
                             }),
                             /* @__PURE__ */ jsx_runtime2.jsx("span", {
                               className: "mt-1 block text-sm text-[var(--dim)]",
-                              children: "Fabrials, families & full-set bonuses"
+                              children: "Artifacts, sets & Odium's bargains"
                             })
                           ]
-                        })
+                        }),
+                        el("button", { key: "tower", type: "button", onClick: () => setMenuScreen("tower"), className: "comic-btn flex items-center justify-between gap-3 bg-[var(--surface)] px-5 py-4 text-left text-[var(--text)]", style: { gridColumn: "1 / -1" } },
+                          el("span", null, el("span", { className: "font-display block text-2xl leading-none sm:text-4xl" }, "The Tower"), el("span", { className: "mt-1 block text-sm text-[var(--dim)]" }, "Upgrades that last between runs")),
+                          el("strong", { className: "shrink-0 text-xl", style: { color: GEM_RED } }, `◆ ${oaths.gems}`))
                       ]
                     })
                   ]
@@ -19683,7 +20919,7 @@ Error generating stack: ` + x.message + `
                             children: r.map
                           }),
                           /* @__PURE__ */ jsx_runtime2.jsx("span", {
-                            children: r.mode === "standard" ? "Normal" : "Endless"
+                            children: MODE_NAMES[r.mode] ?? "Endless"
                           }),
                           /* @__PURE__ */ jsx_runtime2.jsx("span", {
                             children: fmtTime(r.timeSec)
@@ -19793,18 +21029,21 @@ Error generating stack: ` + x.message + `
                     })
                   ]
                 }),
-                /* @__PURE__ */ jsx_runtime2.jsx("p", {
-                  className: "mt-2.5 text-sm text-[var(--dim)]",
-                  children: "The map is random every run, each with its own look — the Shattered Plains' chasms, Urithiru's tower halls, Kholinar rooftops, Thaylen City's markets, Shadesmar's bead sea, Shinovar's fields, the Purelake's shallows, or Kharbranth's library stacks."
-                }),
+                el("button", { key: "everstorm", type: "button", disabled: !oaths.beaten, "aria-pressed": mode === "everstorm", onClick: () => setMode("everstorm"), className: "comic-card mt-3 w-full rounded-3xl p-5 text-left disabled:opacity-55", style: { "--c": mode === "everstorm" ? "#ff6a7a" : "", background: mode === "everstorm" ? "#3a2030" : "var(--surface)", color: "var(--text)" } },
+                  el("span", { className: "font-display block text-4xl leading-none" }, "Everstorm"),
+                  el("span", { className: "mt-1 block text-sm font-bold text-[var(--dim)]" }, "10 minutes, harder"),
+                  el("span", { className: "mt-2 block text-sm leading-snug text-[var(--dim)]" }, oaths.beaten ? "The storm has already come. The ground is corrupted, and everything has 35% more health and hits 20% harder. Beat Odium at 10:00 to win." : "Beat Odium in Normal to open it.")),
+                el("h2", { key: "maps", className: "font-display mt-6 text-3xl" }, "Pick a map"),
+                el("div", { key: "maplist", className: "mt-3 flex flex-wrap gap-2", role: "group", "aria-label": "Map" }, [{ id: "", name: "Random" }, ...MAPS].map((m) => el("button", { key: m.id, type: "button", "aria-pressed": mapPick === m.id, onClick: () => pickMap(m.id), className: "comic-btn px-3 py-2 text-base font-bold text-[var(--text)]", style: { background: mapPick === m.id ? "#3f7f55" : "var(--surface)" } }, m.name))),
+                el("p", { key: "mapdesc", className: "mt-2.5 text-sm text-[var(--dim)]" }, MAPS.find((m) => m.id === mapPick)?.desc ?? "A different map every run."),
                 /* @__PURE__ */ jsx_runtime2.jsxs("button", {
                   type: "button",
                   onClick: () => setMenuScreen("order-pick"),
                   className: "comic-btn font-display play-btn mt-5 w-full rounded-3xl px-8 py-5 text-4xl text-white",
-                  "aria-label": `Choose your Radiant Order for a ${mode === "standard" ? "normal" : "endless"} run`,
+                  "aria-label": `Choose your Radiant Order for a ${MODE_NAMES[mode].toLowerCase()} run`,
                   children: [
                     "Choose your Order → · ",
-                    mode === "standard" ? "Normal" : "Endless"
+                    MODE_NAMES[mode]
                   ]
                 }),
                 /* @__PURE__ */ jsx_runtime2.jsxs("section", {
@@ -19834,7 +21073,11 @@ Error generating stack: ` + x.message + `
                         }),
                         /* @__PURE__ */ jsx_runtime2.jsx("li", {
                           children: "Each boss brings their own forces: the Parshendi, Parshendi corrupted by voidspren, the voidspren themselves, the Fused, the Unmade and Odium's own. A boss comes every 2:30 and every fourth one is Odium, who returns stronger every 10 minutes in Endless. The timer stops while a boss is alive; beat it and every remaining enemy dies, dropping an artifact chest and a magnet."
-                        })
+                        }),
+                        el("li", { key: "new0" }, "Every combination is led by one of its two surges. You choose which, and it adds its own effect: Division burns, Adhesion pins, Transformation finishes off the weak. Glyphs make one skill faster, bigger, heavier or keener, and a combination keeps the glyphs of both halves."),
+                        el("li", { key: "new1" }, "Follow trails of spheres to find spren that help you for a few seconds, and purple arrows to chrysalises that hold an artifact. Cutting one open wakes a swarm."),
+                        el("li", { key: "new2" }, "Every boss is fought inside a ring of standing stones. In Endless, the Everstorm spreads each time you beat Odium."),
+                        el("li", { key: "new3" }, "Every run earns gemhearts for the Tower, and beating more bosses in one run speaks an Order's next Ideal.")
                       ]
                     })
                   ]
@@ -19862,7 +21105,7 @@ Error generating stack: ` + x.message + `
                 /* @__PURE__ */ jsx_runtime2.jsxs("p", {
                   className: "text-sm text-[var(--dim)]",
                   children: [
-                    mode === "standard" ? "Normal" : "Endless",
+                    MODE_NAMES[mode],
                     " run — choose the Order your Radiant swears to. Its two Surges and signature skill are yours from the first second, and its skills deal ",
                     /* @__PURE__ */ jsx_runtime2.jsx("strong", {
                       className: "text-[var(--text)]",
@@ -19880,7 +21123,7 @@ Error generating stack: ` + x.message + `
                     return /* @__PURE__ */ jsx_runtime2.jsx("button", {
                       type: "button",
                       onClick: () => startRun(o.id, mode),
-                      "aria-label": `Start ${mode === "standard" ? "normal" : "endless"} run as a ${o.singular}: ${SURGE_LABEL[o.surges[0]]} and ${SURGE_LABEL[o.surges[1]]}, starts with ${oSig?.name ?? ""}, ${o.hp} HP`,
+                      "aria-label": `Start ${MODE_NAMES[mode].toLowerCase()} run as a ${o.singular}: ${SURGE_LABEL[o.surges[0]]} and ${SURGE_LABEL[o.surges[1]]}, starts with ${oSig?.name ?? ""}, ${o.hp} HP`,
                       className: "comic-card overflow-hidden rounded-3xl text-left text-white",
                       style: { "--c": o.color, background: "#1d2e27f2" },
                       children: /* @__PURE__ */ jsx_runtime2.jsxs("span", {
@@ -19921,7 +21164,9 @@ Error generating stack: ` + x.message + `
                               o.hp,
                               " HP"
                             ]
-                          })
+                          }),
+                          el("span", { key: "talent", className: "mt-1.5 block text-xs leading-snug text-white/90" }, OATHS[o.id].talent),
+                          idealsOf(o.id) > 0 && el("span", { key: "ideal", className: "mt-1 block text-xs font-bold text-[#ffd76a]" }, `${IDEALS[idealsOf(o.id) - 1].name} spoken`)
                         ]
                       })
                     }, o.id);
@@ -19933,6 +21178,7 @@ Error generating stack: ` + x.message + `
                 })
               ]
             }),
+            menuScreen === "tower" && el(TowerScreen, { key: "tower", back: backBtn }),
             menuScreen === "orders" && /* @__PURE__ */ jsx_runtime2.jsxs(jsx_runtime2.Fragment, {
               children: [
                 /* @__PURE__ */ jsx_runtime2.jsxs("div", {
@@ -20067,7 +21313,9 @@ Error generating stack: ` + x.message + `
                                 " · damage ×",
                                 order.dmgMul.toFixed(2)
                               ]
-                            })
+                            }),
+                            el("p", { key: "talent", className: "mt-1.5 text-sm leading-snug text-white" }, el("strong", null, "Talent: "), OATHS[order.id].talent),
+                            el(IdealLine, { key: "ideal", id: order.id })
                           ]
                         })
                       ]
@@ -20279,7 +21527,7 @@ Error generating stack: ` + x.message + `
                 }),
                 /* @__PURE__ */ jsx_runtime2.jsx("p", {
                   className: "text-sm text-[var(--dim)]",
-                  children: "Bosses drop artifact chests — pick 1 of 3. Every artifact boosts you on its own, and collecting a whole family unlocks its set bonus. Chests favour families you already own, so sets actually come together. Shops also sell artifacts: XP spheres pay their value in the map's currency (small sphere = 1), and rarer artifacts cost more."
+                  children: "Bosses drop artifact chests — pick 1 of 3, or one of Odium's bargains. Chrysalises hidden on the map hold artifacts too. Every artifact boosts you on its own, and collecting a whole family unlocks its set bonus. Chests favour families you already own, so sets actually come together. Shops also sell artifacts: XP spheres pay their value in the map's currency (small sphere = 1), and rarer artifacts cost more."
                 }),
                 /* @__PURE__ */ jsx_runtime2.jsx("div", {
                   className: "mt-3 flex flex-wrap gap-2",
@@ -20345,7 +21593,7 @@ Error generating stack: ` + x.message + `
                                 className: "flex h-12 w-12 shrink-0 items-center justify-center text-2xl font-black",
                                 style: { color: a.color },
                                 "aria-hidden": "true",
-                                children: a.icon
+                                children: artIcon(a)
                               }),
                               /* @__PURE__ */ jsx_runtime2.jsxs("div", {
                                 className: "min-w-0",
@@ -20378,7 +21626,11 @@ Error generating stack: ` + x.message + `
                       ]
                     })
                   }, fam.id))
-                })
+                }),
+                el("section", { key: "bargains", className: "comic-card mt-6 rounded-3xl bg-[var(--surface)] p-4", style: { "--c": "#ff7a6b" } },
+                  el("h2", { className: "font-display text-4xl leading-none" }, "Odium's bargains"),
+                  el("p", { className: "mt-2 text-sm text-[var(--dim)]" }, "One lies in every boss chest beside the artifacts. It lasts for the whole run, unless you pay a shop to break it."),
+                  el(BargainList, { ids: BARGAINS.map((b) => b.id) }))
               ]
             })
           ]
@@ -20722,12 +21974,13 @@ Error generating stack: ` + x.message + `
           children: /* @__PURE__ */ jsx_runtime2.jsx("div", {
             className: "banner-slam font-display text-center leading-none text-white",
             style: { textShadow: "0 3px 0 #0a120f", fontSize: hud.banner.length > 15 ? "clamp(1.5rem, 7vw, 2.75rem)" : "clamp(2.1rem, 10vw, 3.75rem)" },
-            children: hud.banner
+            children: [hud.banner, hud.sub && el("span", { key: "sub", className: "mt-1.5 block text-base font-bold", style: { fontFamily: TEXT_FONT, textShadow: "0 2px 3px #000a" } }, hud.sub)]
           }, hud.banner)
         }),
         /* @__PURE__ */ jsx_runtime2.jsxs("div", {
           className: "pointer-events-none absolute bottom-0 left-0 max-w-[78vw] p-3 pb-safe",
           children: [
+            hud.spren.length > 0 && el("div", { className: "mb-2 flex flex-wrap gap-1.5 text-sm font-bold" }, hud.spren.map((x) => el("span", { key: x.id, className: "rounded-full px-2.5 py-0.5", style: { background: "#0a120fc0", color: x.color } }, `${x.name} ${x.left}`))),
             /* @__PURE__ */ jsx_runtime2.jsx("div", {
               className: "flex flex-wrap gap-1.5",
               children: hud.skills.map((s) => /* @__PURE__ */ jsx_runtime2.jsxs("span", {
@@ -20754,7 +22007,7 @@ Error generating stack: ` + x.message + `
                 className: "flex h-8 w-8 items-center justify-center rounded-lg border-2 bg-black/45 text-sm",
                 style: { color: a.color, "--c": RARITY_INFO[a.rarity].color, borderColor: RARITY_INFO[a.rarity].color },
                 "aria-hidden": "true",
-                children: a.icon
+                children: artIcon(a)
               }, a.id))
             })
           ]
@@ -20774,15 +22027,15 @@ Error generating stack: ` + x.message + `
           className: "pointer-events-none absolute left-0 top-0 h-14 w-14 rounded-full bg-white/60 opacity-0 will-change-transform",
           "aria-hidden": "true"
         }),
-        (phase === "levelup" || phase === "chest" || phase === "skillchest") && /* @__PURE__ */ jsx_runtime2.jsx("div", {
+        CHOOSING.includes(phase) && /* @__PURE__ */ jsx_runtime2.jsx("div", {
           className: "absolute inset-0 flex overflow-y-auto overlay-dim p-4",
           role: "dialog",
           "aria-modal": "true",
-          "aria-label": phase === "chest" ? "Choose an artifact" : phase === "skillchest" ? "Skill chest, choose a skill" : "Level up, choose a skill",
+          "aria-label": phase === "lead" ? "Choose which surge leads" : phase === "chest" || phase === "chrysalis" ? "Choose an artifact" : phase === "skillchest" ? "Skill chest, choose a skill" : "Level up, choose a skill",
           children: /* @__PURE__ */ jsx_runtime2.jsxs("div", {
             className: "m-auto w-full max-w-2xl py-2",
             children: [
-              phase !== "chest" && !showCombos && /* @__PURE__ */ jsx_runtime2.jsx("div", {
+              (phase === "levelup" || phase === "skillchest") && !showCombos && /* @__PURE__ */ jsx_runtime2.jsx("div", {
                 className: "mb-2 flex justify-end",
                 children: /* @__PURE__ */ jsx_runtime2.jsx("button", {
                   type: "button",
@@ -20795,11 +22048,11 @@ Error generating stack: ` + x.message + `
               /* @__PURE__ */ jsx_runtime2.jsx("h2", {
                 className: "font-display text-center text-4xl leading-none sm:text-5xl",
                 style: { textShadow: "0 3px 0 #0a120f" },
-                children: showCombos ? "Combinations" : phase === "chest" ? "Choose an artifact" : phase === "skillchest" ? "Skill chest" : `Level ${hud.level - Math.max(0, (g?.pendingLevels ?? 1) - 1)}`
+                children: showCombos ? "Combinations" : phase === "lead" ? `Which surge leads ${skillById(g?.leadFor)?.name ?? ""}?` : phase === "chrysalis" ? "Inside the chrysalis" : phase === "chest" ? g?.second ? "Take one more" : "An artifact, or a bargain" : phase === "skillchest" ? "Skill chest" : `Level ${hud.level - Math.max(0, (g?.pendingLevels ?? 1) - 1)}`
               }),
               /* @__PURE__ */ jsx_runtime2.jsx("p", {
                 className: "mt-1 text-center text-sm font-semibold opacity-90",
-                children: showCombos ? `Raise both skills to level ${FUSE_LVL} and their combination is offered next. The two become one skill, and you can learn both again.` : phase === "chest" ? "Artifacts from one family add set bonuses." : "Pick one, or skip for XP back. Keys 1 to 3 pick, 4 skips."
+                children: showCombos ? `Raise both skills to level ${FUSE_LVL} and their combination is offered next. The two become one skill, and you can learn both again.` : phase === "lead" ? "The leader adds its own effect for the rest of the run." : phase === "chrysalis" ? "Artifacts from one family add set bonuses." : phase === "chest" ? "A bargain gives more than an artifact, but it costs you something for the whole run." : `Pick one, or skip for XP back. Keys 1 to ${choices.length} pick, ${choices.length + 1} skips.`
               }),
               showCombos && g ? /* @__PURE__ */ jsx_runtime2.jsxs("div", {
                 className: "mt-4",
@@ -20816,7 +22069,7 @@ Error generating stack: ` + x.message + `
               }) : /* @__PURE__ */ jsx_runtime2.jsxs(jsx_runtime2.Fragment, {
                 children: [
                   /* @__PURE__ */ jsx_runtime2.jsx("div", {
-                    className: "mt-3 grid gap-2.5 sm:grid-cols-3",
+                    className: `mt-3 grid gap-2.5 ${choices.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`,
                     children: choices.map((c, i) => {
                       const notes = g && (c.kind === "skill-new" || c.kind === "skill-up") ? comboNotes(g, c.id) : [];
                       const ownedNotes = notes.filter((n) => n.owned);
@@ -20863,7 +22116,7 @@ Error generating stack: ` + x.message + `
                           }),
                           /* @__PURE__ */ jsx_runtime2.jsx("span", {
                             className: "mt-1 block text-sm leading-snug text-[var(--dim)]",
-                            children: c.desc
+                            children: c.kind === "bargain" ? [el("span", { key: "gain", className: "block text-[#9fe08a]" }, c.gain), el("span", { key: "pay", className: "block text-[#ff8a7a]" }, c.pay)] : c.desc
                           }),
                           ownedNotes.map((n) => /* @__PURE__ */ jsx_runtime2.jsxs("span", {
                             className: "mt-2 block rounded-lg bg-[#0003] px-2 py-1.5 text-xs font-bold leading-snug text-[#9fe08a]",
@@ -20893,7 +22146,13 @@ Error generating stack: ` + x.message + `
                       }, `${c.kind}-${c.id}-${i}`);
                     })
                   }),
-                  phase !== "chest" && g && /* @__PURE__ */ jsx_runtime2.jsxs("button", {
+                  g && phase !== "lead" && !g.second && el("button", {
+                    type: "button",
+                    onClick: rerollChoice,
+                    disabled: !freeRolls(g) && g.currency < rollPrice(g),
+                    className: "comic-btn mt-3 w-full bg-[var(--surface)] px-6 py-2.5 text-white disabled:opacity-50"
+                  }, el("span", { className: "font-display text-2xl leading-none" }, "↻ Reroll"), el("span", { className: "block text-sm font-semibold text-[var(--dim)]" }, freeRolls(g) ? `${freeRolls(g)} free` : `${g.map.currencyIcon} ${rollPrice(g)} of your ${g.currency}`)),
+                  (phase === "levelup" || phase === "skillchest") && g && /* @__PURE__ */ jsx_runtime2.jsxs("button", {
                     type: "button",
                     onClick: skipLevel,
                     "aria-label": `Skip this choice and get ${skipRefund(g, phase === "skillchest")} XP back`,
@@ -20979,7 +22238,7 @@ Error generating stack: ` + x.message + `
                             className: "flex h-10 w-10 items-center justify-center text-2xl",
                             style: { color: a.color },
                             "aria-hidden": "true",
-                            children: a.icon
+                            children: artIcon(a)
                           }),
                           /* @__PURE__ */ jsx_runtime2.jsxs("span", {
                             className: "flex flex-col items-end gap-1",
@@ -21069,6 +22328,12 @@ Error generating stack: ` + x.message + `
                   })
                 ]
               }),
+              g.bargains.length > 0 && el("button", {
+                type: "button",
+                onClick: buyLift,
+                disabled: g.currency < liftPrice(g),
+                className: "comic-btn mt-3 w-full bg-[var(--surface)] px-5 py-3 text-white disabled:opacity-50"
+              }, el("span", { className: "font-display text-2xl leading-none" }, "✖ Break a bargain"), el("span", { className: "block text-sm font-semibold text-[var(--dim)]" }, `Lose ${bargainById(g.bargains[g.bargains.length - 1]).name} · ${g.map.currencyIcon} ${liftPrice(g)}`)),
               /* @__PURE__ */ jsx_runtime2.jsx("button", {
                 type: "button",
                 onClick: closeShop,
@@ -21127,7 +22392,7 @@ Error generating stack: ` + x.message + `
                 children: [
                   g.map.name,
                   " · ",
-                  g.mode,
+                  MODE_NAMES[modeOf(g)],
                   " · ",
                   fmtTime(g.clock),
                   " · ",
@@ -21166,6 +22431,7 @@ Error generating stack: ` + x.message + `
                       ]
                     }, label))
                   }),
+                  el("p", { key: "talent", className: "mt-3 text-sm leading-snug" }, el("strong", { style: { color: g.order.color } }, `${g.order.name}. `), OATHS[g.order.id].talent),
                   ...[["Skills", g.skills.filter((s) => !fusionById(s.def.id))], ["Combinations", g.skills.filter((s) => fusionById(s.def.id))]].map(([title, list]) => /* @__PURE__ */ jsx_runtime2.jsxs("div", {
                     children: [
                       /* @__PURE__ */ jsx_runtime2.jsxs("div", {
@@ -21208,7 +22474,9 @@ Error generating stack: ` + x.message + `
                                   /* @__PURE__ */ jsx_runtime2.jsx("p", {
                                     className: "text-sm leading-snug text-[var(--dim)]",
                                     children: `${f ? `${skillById(f.a)?.name} and ${skillById(f.b)?.name}. ` : ""}${Math.round(s.ss.dmg * g.stats.dmgMul * g.order.dmgMul * (orderMatch(g, s.def) ? 1.25 : 1))} damage${orderMatch(g, s.def) ? " with your Order's +25%" : ""}. ${s.def.desc}`
-                                  })
+                                  }),
+                                  g.leads[s.def.id] && el("p", { className: "text-sm leading-snug", style: { color: LEAD_COLORS[g.leads[s.def.id]] } }, `${SURGE_LABEL[g.leads[s.def.id]]} leads. ${LEADS[g.leads[s.def.id]]}`),
+                                  (g.glyphs[s.def.id] ?? []).length > 0 && el("p", { className: "text-sm leading-snug text-[#c9b6ff]" }, `Glyphs: ${g.glyphs[s.def.id].map((k) => GLYPHS[k].name).join(", ")}`)
                                 ]
                               })
                             ]
@@ -21229,13 +22497,14 @@ Error generating stack: ` + x.message + `
                       })
                     ]
                   }),
+                  g.bargains.length > 0 && el("div", { key: "bargains" }, el("h3", { className: "font-display mt-4 text-2xl" }, "Odium's bargains"), el(BargainList, { ids: g.bargains })),
                   /* @__PURE__ */ jsx_runtime2.jsx("h3", {
                     className: "font-display mt-4 text-2xl",
                     children: "Artifacts"
                   }),
                   g.artifacts.length === 0 && /* @__PURE__ */ jsx_runtime2.jsx("p", {
                     className: "mt-1 text-sm text-[var(--dim)]",
-                    children: "None yet. Bosses drop them, and shops sell them."
+                    children: "None yet. Bosses drop them, shops sell them, and chrysalises hide them."
                   }),
                   /* @__PURE__ */ jsx_runtime2.jsx("div", {
                     className: "mt-1.5 space-y-2.5",
@@ -21271,6 +22540,7 @@ Error generating stack: ` + x.message + `
                   })
                 ]
               }),
+              el(MusicControl, { key: "music" }),
               /* @__PURE__ */ jsx_runtime2.jsxs("div", {
                 className: "mt-4 flex gap-3",
                 children: [
@@ -21285,6 +22555,7 @@ Error generating stack: ` + x.message + `
                     type: "button",
                     "aria-label": "Abandon run and return to the home screen",
                     onClick: () => {
+                      payOut(g);
                       gameRef.current = null;
                       setMenuScreen("home");
                       setPhaseBoth("menu");
@@ -21298,12 +22569,12 @@ Error generating stack: ` + x.message + `
           })
         }),
         phase === "over" && g && /* @__PURE__ */ jsx_runtime2.jsx("div", {
-          className: "absolute inset-0 flex items-center justify-center overflow-y-auto overlay-dim p-4",
+          className: "absolute inset-0 flex overflow-y-auto overlay-dim p-4",
           role: "dialog",
           "aria-modal": "true",
           "aria-label": g.victory ? "Victory" : "Defeat",
           children: /* @__PURE__ */ jsx_runtime2.jsxs("div", {
-            className: "w-full max-w-lg py-6 text-center",
+            className: "m-auto w-full max-w-lg py-6 text-center",
             children: [
               /* @__PURE__ */ jsx_runtime2.jsx("h2", {
                 className: "font-display banner-slam text-7xl leading-none",
@@ -21317,7 +22588,7 @@ Error generating stack: ` + x.message + `
                   " · ",
                   g.map.name,
                   " · ",
-                  g.mode,
+                  MODE_NAMES[modeOf(g)],
                   g.victory && g.mode === "standard" ? " — Roshar endures." : ""
                 ]
               }),
@@ -21386,7 +22657,7 @@ Error generating stack: ` + x.message + `
                     className: "flex h-10 w-10 items-center justify-center rounded-lg border-2 bg-black/45 text-base",
                     style: { color: a.color, "--c": RARITY_INFO[a.rarity].color, borderColor: RARITY_INFO[a.rarity].color },
                     "aria-hidden": "true",
-                    children: a.icon
+                    children: artIcon(a)
                   }, a.id))
                 ]
               }),
@@ -21404,6 +22675,10 @@ Error generating stack: ` + x.message + `
                   " unspent"
                 ]
               }),
+              g.paid && el("p", { key: "paid", className: "mt-2 font-bold", style: { color: GEM_RED } }, `◆ ${g.paid.gems} gemhearts for the Tower. You have ${oaths.gems}.`),
+              g.paid?.ideal && el("p", { key: "ideal", className: "mt-1.5 font-bold text-[#ffd76a]" }, `The ${g.order.name} have spoken the ${g.paid.ideal.name}: ${g.paid.ideal.reward(g.order.id)}.`),
+              g.paid?.opened && el("p", { key: "opened", className: "mt-1.5 font-bold text-[#ffd76a]" }, "Everstorm mode is now open."),
+              el(DamageList, { key: "damage", g }),
               counts && counts.dawnshards >= 6 && /* @__PURE__ */ jsx_runtime2.jsx("p", {
                 className: "mt-3 font-bold text-[#ffd76a]",
                 children: "◆ You united the Dawnshards ◆"
@@ -21413,16 +22688,16 @@ Error generating stack: ` + x.message + `
                 children: [
                   /* @__PURE__ */ jsx_runtime2.jsx("button", {
                     type: "button",
-                    onClick: () => startRun(g.order.id, g.mode),
+                    onClick: () => startRun(g.order.id, modeOf(g)),
                     className: "comic-btn play-btn font-display flex-1 rounded-2xl px-6 py-4 text-3xl text-white",
-                    "aria-label": `Play again as a ${g.order.singular} in ${g.mode} mode`,
+                    "aria-label": `Play again as a ${g.order.singular} in ${MODE_NAMES[modeOf(g)]} mode`,
                     children: "Play again"
                   }),
                   /* @__PURE__ */ jsx_runtime2.jsx("button", {
                     type: "button",
                     onClick: () => {
                       gameRef.current = null;
-                      setMode(g.mode);
+                      setMode(modeOf(g));
                       setMenuScreen("order-pick");
                       setPhaseBoth("menu");
                     },

@@ -12,7 +12,7 @@ A Stormlight Archive-themed Magic Survival-style roguelike. Single Radiant chara
 - Home screen: Play / Orders / Items. Records save in localStorage in this static version.
 
 ## Code layout
-`index.html` is a single self-contained file: React library code first, then the game source after the "GAME SOURCE" banner comments (data / styles / art / maps / App sections). It is unminified. Edit the game sections; keep it a single file with no build step and no external API calls (Google Fonts with fallback is the only external request). The Muse version has a Dev Window (visual styles, performance modes, swarm stress test) — this GitHub version must NOT include dev tools; default style + Auto performance are locked silently.
+`index.html` is a single self-contained file: React library code first, then the game source after the "GAME SOURCE" banner comments (data / styles / art / maps / App sections). It is unminified. Edit the game sections; keep it a single file (plus the `audio/` folder) with no build step and no external API calls (Google Fonts with fallback is the only external request). The Muse version has a Dev Window (visual styles, performance modes, swarm stress test) — this GitHub version must NOT include dev tools; default style + Auto performance are locked silently.
 
 ## Performance rules (hard-won, do not regress)
 Forest playtests on a phone; lag is the #1 enemy. Simulated fps is not proof — Forest's device verdict decides.
@@ -77,6 +77,31 @@ Mobs and Odium (Forest, Dec 2026)
 - Endless Odium gets stronger each fight (`rank`): more health, 15% more damage per fight, bigger, one more attack from `ODIUM_DEF.extra`, and tougher summons from `ODIUM_HOSTS`. His first fight is the same in both modes.
 - The `singer` body in figures draws every Parshendi and Fused: change colours, `crest`, `arms`, `robe`, `plate`, `gem`.
 
+## Fourth Claude pass (Dec 2026, v4): what Cursewake gained, reworked for Stormlight
+Forest asked to bring over the Cursewake updates that fit. This section wins where it differs from the ones above.
+
+In a run
+- Bosses are fought in a ring of standing stones (`g.arena`) that goes away when the boss dies.
+- `LEADS`: after making a combination the player picks which of its two surges leads. Each of the ten surges has one effect (`leadHit`). `leadsFor` lists a combination's two.
+- `GLYPHS`: level-up cards (from level 6) that change one skill. A combination keeps the glyphs of both halves.
+- `BARGAINS`: a fourth card in boss chests, stronger than an artifact but with a cost for the whole run. A shop can break the latest one.
+- Rerolls: one free per run, then broams (`payRoll`). `SPREN` are short pickups at the end of sphere trails. A chrysalis holds an artifact and wakes a swarm.
+- Three artifact families came in: Wit's Gifts, The Oathpact, Voidlight Relics.
+- Movement eases in and the camera looks a little ahead (`g.vx`, `g.camX`).
+
+Between runs
+- `OATHS`: each Order has a talent, and speaks Ideals by beating 1, 2 and 4 bosses in one run.
+- `TOWER`: gemhearts (`payOut`) buy small permanent upgrades, refundable at any time. Upgrades stay small so that a first run is still fair.
+- The Everstorm (`g.storm`, 0 to 3) spreads in Endless after each Odium. The Everstorm mode starts at 2 and opens after a Normal win.
+- Saved in localStorage: `stormlight-survival-oaths`, `stormlight-survival-map`, `stormlight-survival-music`. Keep these keys, or convert old saves.
+
+Music
+- `audio/` holds the tunes: `moon-*` on the maps, `fire-*` for big bosses, 1 to 4 by storm stage. They are fetched when needed and dropped after. This folder is the one exception to the single-file rule; without it the game still runs, silently. See `audio/CREDITS.txt`.
+
+Left out on purpose: Cursewake's spell splits at level 5 (30 skills would need 60 shapes that all look different), levels 6 to 8, level gates on combinations, and maps that unlock one by one.
+
+Checks: a simple autopilot (60 Normal runs per version) lived a little longer than in v3.3, with an empty Tower. Drawing time was the same within the noise on a computer. Phone speed is not measured.
+
 ## Workflow
 - Work on a branch, open a PR, describe what changed and how you verified it. Muse reviews and ports approved changes into the playable Muse version; Forest tests there before anything goes live publicly.
 - Update this file when you learn something durable (design decisions, perf findings, balance changes).
@@ -84,4 +109,4 @@ Mobs and Odium (Forest, Dec 2026)
 
 ## Known open items
 - Real-device lag verdict after the map-chunk fix: pending Forest's test.
-- Campaign mode is designed in notes only (unlocks, meta-currency, upgrades) — do not build until Forest asks.
+- Campaign mode is designed in notes only — do not build until Forest asks. The Tower is a small upgrade shop from Cursewake, not that mode.
